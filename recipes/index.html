@@ -1,5 +1,6 @@
 ---
-title: Jeff's Kitchen - Recipes
+title: "Jeff's Kitchen | Home-Cooked Recipes by Jeff Chan"
+description: "Browse 39+ authentic home-cooked recipes by Jeff Chan, from handmade soup dumplings and beef chow fun to Cantonese claypot rice and baking favorites."
 layout: null
 ---
 <!DOCTYPE html>
@@ -7,9 +8,81 @@ layout: null
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeff's Kitchen - Recipes</title>
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="author" content="Jeff Chan">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://superjeffc.com/recipes/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Jeff Chan">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://superjeffc.com/recipes/">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:image" content="https://superjeffc.com/assets/images/recipes_splash.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.title | escape }}">
+    <meta name="twitter:description" content="{{ page.description | escape }}">
+    <meta name="twitter:image" content="https://superjeffc.com/assets/images/recipes_splash.jpg">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
     <link rel="stylesheet" href="/assets/css/style.min.css">
     <script src="/assets/js/search.js" defer></script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": "https://superjeffc.com/recipes/#collection",
+      "name": "Jeff's Kitchen — Home-Cooked Recipes",
+      "description": {{ page.description | jsonify }},
+      "url": "https://superjeffc.com/recipes/",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://superjeffc.com/#website",
+        "url": "https://superjeffc.com/"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://superjeffc.com/#person",
+        "name": "Jeff Chan",
+        "url": "https://superjeffc.com/"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {% assign sorted_schema_recipes = site.recipes | sort: 'title' %}
+          {% assign first_item = true %}
+          {% assign pos = 0 %}
+          {% for recipe in sorted_schema_recipes %}
+            {% if recipe.published != false %}
+              {% assign pos = pos | plus: 1 %}
+              {% unless first_item %},{% endunless %}
+              {% assign first_item = false %}
+              {% assign rec_url = 'https://superjeffc.com' | append: recipe.url | remove: '.html' %}
+              {
+                "@type": "ListItem",
+                "position": {{ pos }},
+                "name": {{ recipe.title | jsonify }},
+                "url": {{ rec_url | jsonify }}
+              }
+            {% endif %}
+          {% endfor %}
+        ]
+      }
+    }
+    </script>
 </head>
 <body class="bg-slate-50 font-sans text-slate-900">
 
@@ -76,7 +149,7 @@ layout: null
             {% assign sorted_recipes = site.recipes | sort: 'title' %}
             {% for recipe in sorted_recipes %}
               {% if recipe.published != false %}
-                <a href="{{ recipe.url }}" class="recipe-card group block bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-title="{{ recipe.title }}">
+                <a href="{{ recipe.url | remove: '.html' }}" class="recipe-card group block bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-title="{{ recipe.title }}">
                     <div class="relative aspect-[4/3] overflow-hidden bg-gray-50">
                         {% if recipe.image %}
                         <img src="{{ recipe.image }}" alt="{{ recipe.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">

@@ -4,21 +4,31 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-		<title>{{ page.title }}</title>
+		<title>{{ page.title }} | Unsalted &amp; Unsweetened</title>
 
+		{% assign canonical_path = page.url | replace: '/index.html', '/' | remove: '.html' %}
+		{% assign canonical_url = 'https://superjeffc.com' | append: canonical_path %}
 		{% assign desc = page.description | default: page.excerpt | strip_html | strip_newlines | normalize_whitespace | truncate: 160 %}
-		<meta name="description" content="{{ desc }}">
+		{% assign post_image = page.image | default: 'https://superjeffc.com/assets/images/jeff_chan_photo.webp' %}
+
+		<meta name="description" content="{{ desc | escape }}">
 		<meta name="author" content="Jeff Chan">
-		<meta name="robots" content="index, follow">
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
 		<meta property="og:type" content="article">
-		<meta property="og:url" content="https://superjeffc.com{{ page.url }}">
-		<meta property="og:title" content="{{ page.title }}">
-		<meta property="og:description" content="{{ desc }}">
-		<meta property="og:image" content="https://superjeffc.com/assets/images/jeff_chan_photo.webp">
-		<meta name="twitter:card" content="summary">
-		<meta name="twitter:title" content="{{ page.title }}">
-		<meta name="twitter:description" content="{{ desc }}">
+		<meta property="og:site_name" content="Jeff Chan">
+		<meta property="og:locale" content="en_US">
+		<meta property="og:url" content="{{ canonical_url }}">
+		<meta property="og:title" content="{{ page.title | escape }}">
+		<meta property="og:description" content="{{ desc | escape }}">
+		<meta property="og:image" content="{{ post_image }}">
+		<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+		<meta property="article:author" content="Jeff Chan">
+
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="{{ page.title | escape }}">
+		<meta name="twitter:description" content="{{ desc | escape }}">
+		<meta name="twitter:image" content="{{ post_image }}">
 
 		<link rel="stylesheet" type="text/css" href="/assets/css/style.min.css">
 		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -26,28 +36,34 @@
 		<link rel="shortcut icon" href="/favicon.ico" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
+		<link rel="canonical" href="{{ canonical_url }}">
+		<link rel="alternate" type="application/atom+xml" title="Unsalted &amp; Unsweetened RSS Feed" href="https://superjeffc.com/feed.xml">
 
 		<script type="application/ld+json">
 		{
 		  "@context": "https://schema.org",
 		  "@type": "BlogPosting",
-		  "headline": "{{ page.title }}",
+		  "headline": {{ page.title | jsonify }},
+		  "image": [{{ post_image | jsonify }}],
 		  "datePublished": "{{ page.date | date_to_xmlschema }}",
-		  "description": "{{ desc }}",
-		  "url": "https://superjeffc.com{{ page.url }}",
+		  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+		  "description": {{ desc | jsonify }},
+		  "url": {{ canonical_url | jsonify }},
 		  "mainEntityOfPage": {
 			"@type": "WebPage",
-			"@id": "https://superjeffc.com{{ page.url }}"
+			"@id": {{ canonical_url | jsonify }}
 		  },
 		  "author": {
 			"@type": "Person",
+			"@id": "https://superjeffc.com/#person",
 			"name": "Jeff Chan",
-			"url": "https://superjeffc.com"
+			"url": "https://superjeffc.com/"
 		  },
 		  "publisher": {
 			"@type": "Person",
+			"@id": "https://superjeffc.com/#person",
 			"name": "Jeff Chan",
-			"url": "https://superjeffc.com"
+			"url": "https://superjeffc.com/"
 		  }
 		}
 		</script>
@@ -58,7 +74,7 @@
 			<nav class="blog-nav">
 				<a href="{{ '/blog/' | relative_url }}" class="back-link">← back to feed</a>
 				<div style="display:flex; gap: 20px;">
-					<a href="/recipes" class="back-link" style="color:#2c2c2c">recipes</a>
+					<a href="/recipes/" class="back-link" style="color:#2c2c2c">recipes</a>
 					<a href="/welcome/" class="back-link" style="color:#2c2c2c">about</a>
 				</div>
 			</nav>
@@ -80,7 +96,7 @@
 					<p>
 						<strong>Enjoyed this reset?</strong>
 						If you tried this recipe or have questions about the "stealth addictions" in your pantry, I'd love to hear from you.
-						<a href="/contact" style="color: var(--accent-color);">Get in touch</a> or
+						<a href="/contact" style="color: var(--accent-color);">Get in touch</a>.
 					</p>
 				</section>
 			</article>
@@ -89,7 +105,7 @@
 				<p>&copy; {{ "now" | date: "%Y" }} unsalted & unsweetened</p>
 				<p>
 					a project by <a href="/" style="color: var(--accent-color); text-decoration: none;">superjeffc.com</a> |
-					<a href="/blog" style="color: var(--accent-color); text-decoration: none;">blog</a> |
+					<a href="/blog/" style="color: var(--accent-color); text-decoration: none;">blog</a> |
 					<a href="/blog/disclaimer" style="color: var(--accent-color); text-decoration: none;">disclaimer</a> |
 					<a href="/contact" style="color: var(--accent-color); text-decoration: none;">contact</a>
 				</p>

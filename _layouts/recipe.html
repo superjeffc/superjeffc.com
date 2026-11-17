@@ -3,22 +3,34 @@
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>{{ page.title }}</title>
+		<title>{{ page.title }} Recipe | Jeff's Kitchen</title>
 
-		<meta name="description" content="Authentic recipe for {{ page.title }} by Jeff Chan.">
+		{% assign canonical_path = page.url | replace: '/index.html', '/' | remove: '.html' %}
+		{% assign canonical_url = 'https://superjeffc.com' | append: canonical_path %}
+		{% if page.description %}
+			{% assign recipe_desc = page.description %}
+		{% else %}
+			{% capture recipe_desc %}Step-by-step home-cooked {{ page.title }} recipe by Jeff Chan, complete with an interactive ingredient checklist and easy cooking instructions.{% endcapture %}
+			{% assign recipe_desc = recipe_desc | strip %}
+		{% endif %}
+		{% assign recipe_image = page.image | default: 'https://assets.superjeffc.com/apps/og-preview.jpg' %}
+
+		<meta name="description" content="{{ recipe_desc | escape }}">
 		<meta name="author" content="Jeff Chan">
-		<meta name="robots" content="index, follow">
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
 		<!-- Open Graph / Twitter Card -->
 		<meta property="og:type" content="article">
-		<meta property="og:url" content="https://superjeffc.com{{ page.url }}">
-		<meta property="og:title" content="{{ page.title }}">
-		<meta property="og:description" content="Authentic recipe for {{ page.title }} by Jeff Chan.">
-		<meta property="og:image" content="{{ page.image }}">
+		<meta property="og:site_name" content="Jeff Chan">
+		<meta property="og:locale" content="en_US">
+		<meta property="og:url" content="{{ canonical_url }}">
+		<meta property="og:title" content="{{ page.title | escape }} Recipe | Jeff's Kitchen">
+		<meta property="og:description" content="{{ recipe_desc | escape }}">
+		<meta property="og:image" content="{{ recipe_image }}">
 		<meta name="twitter:card" content="summary_large_image">
-		<meta name="twitter:title" content="{{ page.title }}">
-		<meta name="twitter:description" content="Authentic recipe for {{ page.title }} by Jeff Chan.">
-		<meta name="twitter:image" content="{{ page.image }}">
+		<meta name="twitter:title" content="{{ page.title | escape }} Recipe | Jeff's Kitchen">
+		<meta name="twitter:description" content="{{ recipe_desc | escape }}">
+		<meta name="twitter:image" content="{{ recipe_image }}">
 
 		<!-- Unified Tailwind Stylesheet -->
 		<link rel="stylesheet" type="text/css" href="/assets/css/style.min.css">
@@ -30,24 +42,32 @@
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
 
-		<link rel="canonical" href="https://superjeffc.com{{ page.url }}">
+		<link rel="canonical" href="{{ canonical_url }}">
 
 		<!-- Structured Recipe Schema -->
 		<script type="application/ld+json">
 		{
 		  "@context": "https://schema.org",
 		  "@type": "Recipe",
-		  "name": "{{ page.title }}",
-		  "image": "{{ page.image }}",
+		  "name": {{ page.title | jsonify }},
+		  "description": {{ recipe_desc | jsonify }},
+		  "url": {{ canonical_url | jsonify }},
+		  "image": [{{ recipe_image | jsonify }}],
+		  "mainEntityOfPage": {
+		    "@type": "WebPage",
+		    "@id": {{ canonical_url | jsonify }}
+		  },
 		  "author": {
 		    "@type": "Person",
+		    "@id": "https://superjeffc.com/#person",
 		    "name": "Jeff Chan",
-		    "url": "https://superjeffc.com"
+		    "url": "https://superjeffc.com/"
 		  },
 		  "publisher": {
 		    "@type": "Person",
+		    "@id": "https://superjeffc.com/#person",
 		    "name": "Jeff Chan",
-		    "url": "https://superjeffc.com"
+		    "url": "https://superjeffc.com/"
 		  }
 		}
 		</script>

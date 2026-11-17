@@ -6,29 +6,47 @@
       "@type": "Person",
       "@id": "https://superjeffc.com/#person",
       "name": "Jeff Chan",
-      "jobTitle": "Software Engineer",
-      "url": "https://superjeffc.com",
+      "jobTitle": ["Lead Software Engineer", "Photographer"],
+      "url": "https://superjeffc.com/",
+      "image": "https://superjeffc.com/assets/images/jeff-chan-300.webp",
       "sameAs": [
         "https://github.com/superjeffc",
         "https://linkedin.com/in/superjeffc",
-        "https://youtube.com/@thesuperjeffc"
+        "https://www.youtube.com/@thesuperjeffc",
+        "https://photography.superjeffc.com"
       ],
-      "description": "Software Engineer specializing in interactive web applications, cooking recipes, and piano arrangements."
+      "knowsAbout": [
+        "Software Engineering",
+        "Photography",
+        "Web Development",
+        "Application Development",
+        "Cooking",
+        "Piano Arrangements"
+      ],
+      "description": "Lead Software Engineer and NYC Photographer specializing in interactive web applications, portrait and lifestyle photography, home-cooked recipes, and piano arrangements."
     }
     {% if page.url == '/' or page.url == '/index.html' %}
     ,{
       "@type": "WebSite",
       "@id": "https://superjeffc.com/#website",
-      "url": "https://superjeffc.com",
-      "name": "superjeffc",
+      "url": "https://superjeffc.com/",
+      "name": "Jeff Chan",
+      "alternateName": "superjeffc",
+      "description": "Personal website and portfolio of Jeff Chan — Lead Software Engineer and NYC Photographer.",
       "publisher": { "@id": "https://superjeffc.com/#person" },
       "hasPart": [
         {
-          "@type": "SoftwareApplication",
-          "name": "Word Frog",
-          "url": "https://wordfrog.superjeffc.com",
-          "description": "A daily interactive, browser-based word guessing game that challenges your vocabulary.",
-          "applicationCategory": "EducationalApplication",
+          "@type": "WebSite",
+          "name": "Photography",
+          "url": "https://photography.superjeffc.com",
+          "description": "NYC portrait and lifestyle photography showcase with an interactive session booking platform."
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Hot Pot",
+          "url": "https://hotpot.superjeffc.com",
+          "description": "A cozy, lofi multiplayer virtual hot pot table to cook together and chat with friends in real time.",
+          "applicationCategory": "GameApplication",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -38,7 +56,27 @@
           "operatingSystem": "Web"
         },
         {
-          "@type": "SoftwareApplication",
+          "@type": "WebApplication",
+          "name": "Word Frog",
+          "url": "https://wordfrog.superjeffc.com",
+          "description": "A daily interactive, browser-based word guessing game that challenges your vocabulary.",
+          "applicationCategory": "GameApplication",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/OnlineOnly"
+          },
+          "operatingSystem": "Web"
+        },
+        {
+          "@type": "CollectionPage",
+          "name": "Recipes",
+          "url": "https://superjeffc.com/recipes/",
+          "description": "A collection of authentic home-cooked recipes by Jeff Chan."
+        },
+        {
+          "@type": "WebApplication",
           "name": "Big Bowl",
           "url": "https://bigbowl.superjeffc.com",
           "description": "An interactive, browser-based word party game for groups.",
@@ -52,20 +90,28 @@
           "operatingSystem": "Web"
         },
         {
-          "@type": "CollectionPage",
-          "name": "Recipes",
-          "url": "https://superjeffc.com/recipes",
-          "description": "A collection of authentic home-cooked recipes."
+          "@type": "WebApplication",
+          "name": "Yut",
+          "url": "https://yut.superjeffc.com",
+          "description": "A digital version of the traditional Korean board game Yut Nori.",
+          "applicationCategory": "GameApplication",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/OnlineOnly"
+          },
+          "operatingSystem": "Web"
         }
       ]
     }
     {% elsif page.layout == 'contact' or page.url contains 'contact' %}
     ,{
       "@type": "ContactPage",
-      "@id": "https://superjeffc.com/contact",
+      "@id": "https://superjeffc.com/contact#webpage",
       "url": "https://superjeffc.com/contact",
       "name": "Contact Jeff Chan",
-      "description": "Get in touch with Jeff Chan for software engineering inquiries or collaborations.",
+      "description": "Get in touch with Jeff Chan for software engineering collaborations, photography inquiries, or project questions.",
       "mainEntity": {
         "@id": "https://superjeffc.com/#person"
       }

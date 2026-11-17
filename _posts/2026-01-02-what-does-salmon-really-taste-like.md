@@ -3,6 +3,8 @@ layout: post
 title: "What Does Salmon Really Taste Like?"
 date: 2026-01-02
 category: experiment
+description: "Discover what salmon really tastes like without sugary glazes — a simple 10-minute salt and gentle steaming experiment to let natural flavor shine."
+image: https://assets.superjeffc.com/food/raw-salmon-with-salt.jpg
 excerpt: "I've come to a realization that I've been using salmon as a vessel for sugar. Whether it was a sticky honey glaze or sweet soy sauce, I wasn't eating fish—I was eating the sauce."
 ---
 

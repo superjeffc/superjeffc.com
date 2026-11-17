@@ -3,6 +3,8 @@ layout: post
 title: "Product Review: Elite Gourmet Egg Cooker"
 date: 2026-01-18
 category: review
+description: "Hands-on review of the Elite Gourmet Electric Egg Cooker: why gentle steaming beats boiling for tender, easy-to-peel hard- and medium-cooked eggs."
+image: https://assets.superjeffc.com/food/egg-steaming-device-with-lid.jpg
 excerpt: "I used to think that boiling was the only way to cook a hard-boiled egg. However, I recently learned that there is a much more gentle method: steaming!"
 ---
 

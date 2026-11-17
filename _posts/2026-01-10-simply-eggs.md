@@ -3,6 +3,8 @@ layout: post
 title: "Simply Eggs"
 date: 2026-01-10
 category: mindset
+description: "Can a plain hard-boiled egg stand on its own without salt or sauces? Exploring the rich, creamy flavor and texture of eggs in their simplest form."
+image: https://assets.superjeffc.com/food/hard-boiled-egg-without-shell.jpg
 excerpt: "When I think about using eggs to cook, my goto is a stir fry dish, like fried rice or singapore rice noodles. Growing up, my dad would always make me an egg and bacon sandwich before school."
 ---
 
@@ -46,4 +48,4 @@ Try a hard boiled egg and notice the different textures and flavor profiles as y
 
 ### The Recipe: Hard Boiled Egg
 
-See my [next post](/blog/2026/01/18/product-review-elite-gourmet-egg-cooker.html) for more details!
+See my [next post](/blog/2026/01/18/product-review-elite-gourmet-egg-cooker) for more details!

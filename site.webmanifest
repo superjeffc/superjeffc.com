@@ -1,6 +1,7 @@
 {
-  "name": "Jeff Chan",
-  "short_name": "SuperJeffC",
+  "name": "Jeff Chan | Lead Software Engineer & Photographer",
+  "short_name": "Jeff Chan",
+  "description": "Portfolio and personal website of Jeff Chan — Lead Software Engineer and NYC Photographer building interactive web apps, games, photography, and home-cooked recipes.",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -18,5 +19,6 @@
   "theme_color": "#0099ff",
   "background_color": "#ffffff",
   "display": "standalone",
-  "start_url": "/"
+  "start_url": "/",
+  "scope": "/"
 }

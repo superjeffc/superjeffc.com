@@ -4,12 +4,73 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>{{ page.title }}</title>
-		
+
+		{% assign canonical_path = page.url | replace: '/index.html', '/' | remove: '.html' %}
+		{% assign canonical_url = 'https://superjeffc.com' | append: canonical_path %}
+		{% assign meta_desc = page.description | default: site.description %}
+		{% assign social_image = page.image | default: 'https://assets.superjeffc.com/apps/og-preview.jpg' %}
+
+		<meta name="description" content="{{ meta_desc | escape }}">
+		<meta name="author" content="Jeff Chan">
+		{% if page.noindex %}
+		<meta name="robots" content="noindex, nofollow">
+		{% else %}
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+		<link rel="canonical" href="{{ canonical_url }}">
+		{% endif %}
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Jeff Chan">
+		<meta property="og:locale" content="en_US">
+		{% unless page.noindex %}
+		<meta property="og:url" content="{{ canonical_url }}">
+		{% endunless %}
+		<meta property="og:title" content="{{ page.title | escape }}">
+		<meta property="og:description" content="{{ meta_desc | escape }}">
+		<meta property="og:image" content="{{ social_image }}">
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="{{ page.twitter_card | default: 'summary_large_image' }}">
+		<meta name="twitter:title" content="{{ page.title | escape }}">
+		<meta name="twitter:description" content="{{ meta_desc | escape }}">
+		<meta name="twitter:image" content="{{ social_image }}">
+
+		<!-- Favicons -->
 		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="shortcut icon" href="/favicon.ico" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
+
+		{% unless page.noindex %}
+		{% if page.play_store_url or page.application_category %}
+		<script type="application/ld+json">
+		{
+		  "@context": "https://schema.org",
+		  "@type": "MobileApplication",
+		  "name": {{ page.app_name | default: page.title | jsonify }},
+		  "description": {{ meta_desc | jsonify }},
+		  "url": {{ canonical_url | jsonify }},
+		  {% if page.play_store_url %}"installUrl": {{ page.play_store_url | jsonify }},{% endif %}
+		  "image": {{ social_image | jsonify }},
+		  "applicationCategory": {{ page.application_category | default: 'UtilitiesApplication' | jsonify }},
+		  "operatingSystem": {{ page.operating_system | default: 'Android' | jsonify }},
+		  "author": {
+		    "@type": "Person",
+		    "@id": "https://superjeffc.com/#person",
+		    "name": "Jeff Chan",
+		    "url": "https://superjeffc.com/"
+		  },
+		  "offers": {
+		    "@type": "Offer",
+		    "price": "0",
+		    "priceCurrency": "USD"
+		  }
+		}
+		</script>
+		{% endif %}
+		{% endunless %}
 	</head>
 	<body>
 		{{ content }}

@@ -6,20 +6,27 @@
 
 		<title>{{ page.title }}</title>
 
-		{% assign desc = page.excerpt | default: "Personal blog of Jeff Chan, focusing on intentional use of seasonings rather than a reliance on them." | strip_html | normalize_whitespace | truncate: 160 %}
+		{% assign canonical_path = page.url | replace: '/index.html', '/' | remove: '.html' %}
+		{% assign canonical_url = 'https://superjeffc.com' | append: canonical_path %}
+		{% assign desc = page.description | default: page.excerpt | default: "Personal blog of Jeff Chan, focusing on intentional use of seasonings rather than a reliance on them." | strip_html | normalize_whitespace | truncate: 160 %}
+		{% assign social_image = page.image | default: 'https://superjeffc.com/assets/images/jeff_chan_photo.webp' %}
 
-		<meta name="description" content="{{ desc }}">
+		<meta name="description" content="{{ desc | escape }}">
 		<meta name="author" content="Jeff Chan">
-		<meta name="robots" content="index, follow">
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
-		<meta property="og:type" content="article">
-        <meta property="og:url" content="https://superjeffc.com{{ page.url }}">
-		<meta property="og:title" content="{{ page.title }}">
-		<meta property="og:description" content="{{ desc }}">
-		<meta property="og:image" content="https://superjeffc.com/assets/images/jeff_chan_photo.webp">
-		<meta name="twitter:card" content="summary">
-		<meta name="twitter:title" content="{{ page.title }}">
-		<meta name="twitter:description" content="{{ desc }}">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Jeff Chan">
+		<meta property="og:locale" content="en_US">
+		<meta property="og:url" content="{{ canonical_url }}">
+		<meta property="og:title" content="{{ page.title | escape }}">
+		<meta property="og:description" content="{{ desc | escape }}">
+		<meta property="og:image" content="{{ social_image }}">
+
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="{{ page.title | escape }}">
+		<meta name="twitter:description" content="{{ desc | escape }}">
+		<meta name="twitter:image" content="{{ social_image }}">
 
 		<link rel="stylesheet" type="text/css" href="/assets/css/style.min.css">
 		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -27,69 +34,48 @@
 		<link rel="shortcut icon" href="/favicon.ico" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
-		<link rel="canonical" href="https://superjeffc.com{{ page.url }}">
+		<link rel="canonical" href="{{ canonical_url }}">
+		<link rel="alternate" type="application/atom+xml" title="Unsalted &amp; Unsweetened RSS Feed" href="https://superjeffc.com/feed.xml">
 
 		<script type="application/ld+json">
 		{
-		"@context": "https://schema.org",
-		"@graph": [
-			{
-			"@type": "Person",
-			"@id": "https://superjeffc.com/#person",
-			"name": "Jeff Chan",
-			"jobTitle": "Software Engineer",
-			"url": "https://superjeffc.com",
-			"sameAs": [
-				"https://github.com/superjeffc",
-				"https://linkedin.com/in/superjeffc",
-				"https://youtube.com/@thesuperjeffc"
-			],
-			"description": "Software Engineer specializing in interactive web applications, cooking recipes, and piano arrangements."
-			},
-			{
-			"@type": "Blog",
-			"@id": "https://superjeffc.com/blog/#blog",
-			"url": "https://superjeffc.com/blog",
-			"name": "Unsalted & Unsweetened",
-			"publisher": { "@id": "https://superjeffc.com/#person" },
-			"hasPart": [
-				{
-				"@type": "SoftwareApplication",
-				"name": "Word Frog",
-				"url": "https://wordfrog.superjeffc.com",
-				"description": "A daily interactive, browser-based word guessing game that challenges your vocabulary.",
-				"applicationCategory": "EducationalApplication",
-				"offers": {
-					"@type": "Offer",
-					"price": "0",
-					"priceCurrency": "USD",
-					"availability": "https://schema.org/OnlineOnly"
-				},
-				"operatingSystem": "Web"
-				},
-				{
-				"@type": "SoftwareApplication",
-				"name": "Big Bowl",
-				"url": "https://bigbowl.superjeffc.com",
-				"description": "An interactive, browser-based word party game for groups.",
-				"applicationCategory": "GameApplication",
-				"offers": {
-					"@type": "Offer",
-					"price": "0",
-					"priceCurrency": "USD",
-					"availability": "https://schema.org/OnlineOnly"
-				},
-				"operatingSystem": "Web"
-				},
-				{
-				"@type": "CollectionPage",
-				"name": "Recipes",
-				"url": "https://superjeffc.com/recipes",
-				"description": "A collection of authentic home-cooked recipes."
-				}
-			]
-			}
-		]
+		  "@context": "https://schema.org",
+		  "@graph": [
+		    {
+		      "@type": "Person",
+		      "@id": "https://superjeffc.com/#person",
+		      "name": "Jeff Chan",
+		      "jobTitle": ["Lead Software Engineer", "Photographer"],
+		      "url": "https://superjeffc.com/",
+		      "sameAs": [
+		        "https://github.com/superjeffc",
+		        "https://linkedin.com/in/superjeffc",
+		        "https://www.youtube.com/@thesuperjeffc",
+		        "https://photography.superjeffc.com"
+		      ],
+		      "description": "Lead Software Engineer and NYC Photographer specializing in interactive web applications, portrait and lifestyle photography, home-cooked recipes, and piano arrangements."
+		    },
+		    {
+		      "@type": "Blog",
+		      "@id": "https://superjeffc.com/blog/#blog",
+		      "url": "https://superjeffc.com/blog/",
+		      "name": "Unsalted & Unsweetened",
+		      "description": {{ desc | jsonify }},
+		      "publisher": { "@id": "https://superjeffc.com/#person" },
+		      "author": { "@id": "https://superjeffc.com/#person" },
+		      "blogPost": [
+		        {% for post in site.posts %}
+		        {% assign post_url = 'https://superjeffc.com' | append: post.url | remove: '.html' %}
+		        {
+		          "@type": "BlogPosting",
+		          "headline": {{ post.title | jsonify }},
+		          "url": {{ post_url | jsonify }},
+		          "datePublished": "{{ post.date | date_to_xmlschema }}"
+		        }{% unless forloop.last %},{% endunless %}
+		        {% endfor %}
+		      ]
+		    }
+		  ]
 		}
 		</script>
 	</head>
@@ -103,9 +89,9 @@
 			<p>&copy; {{ "now" | date: "%Y" }} unsalted & unsweetened</p>
 			<p>
 				a project by <a href="/" style="color: var(--accent-color); text-decoration: none;">superjeffc.com</a> |
-				<a href="/blog" style="color: var(--accent-color); text-decoration: none;">blog</a> |
+				<a href="/blog/" style="color: var(--accent-color); text-decoration: none;">blog</a> |
 				<a href="/blog/disclaimer" style="color: var(--accent-color); text-decoration: none;">disclaimer</a> |
-				<a href="/contact" style="color: var(--accent-color); text-decoration: none;">contact</a> |
+				<a href="/contact" style="color: var(--accent-color); text-decoration: none;">contact</a>
 			</p>
 		</footer>
 	</body>
