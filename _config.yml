@@ -12,5 +12,11 @@ collections:
   recipes:
     output: true
     permalink: /recipes/:name.html
+defaults:
+  - scope:
+      path: ""
+      type: "recipes"
+    values:
+      layout: "recipe"
 include:
   - _headers

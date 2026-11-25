@@ -1,0 +1,63 @@
+---
+title: Soup Dumpling
+image: https://assets.superjeffc.com/food/soup-dumpling.jpg
+time: 15 Mins
+serves: 2
+ingredients:
+- Ground pork (1 pound)
+- Ginger
+- Green Onion
+- Soy Sauce
+- Cooking wine
+- Sugar
+- Salt
+- White Pepper
+- Pork Belly skin
+- All purpose flour
+steps:
+- Add 180 grams of all purpose flour in a bowl.
+- Add 60 grams of hot water to the bowl and mix slightly.
+- Add 35 grams of room temperature water and mix slightly.
+- Form a ball of dough.
+- Put dough back in bowl and cover with plastic wrap for 10 minutes.
+- Knead the dough, the more kneading the better the dough will be.
+- Put dough back in bowl and cover with plastic wrap for 30 minutes.
+- Knead the dough more if not smooth and cover with plastic wrap again, repeating as needed.
+- 'Tip: Cover any dough in a bowl with plastic wrap when not actively working with it, or it will dry out.'
+- Roll the dough into a rope and cut into 20 equal pieces.
+- Flatten each dough piece with your palm.
+- Use a rolling pin while rotating the dough piece to create the wrapper.
+- Wrapper should be at least 12 cm in diameter and translucent (you should be able to see your fingers through it)
+- Cover wrapper in a bowl with plastic wrap to prevent drying out.
+- Blanch pork belly skin to clean it.
+- Rinse the pork belly skin and cut into small chunks.
+- Fill a small pot with 2 liters of water.
+- Add the pork belly skin chunks.
+- Add chunks of sliced green onion.
+- Add sliced ginger.
+- Add 1 tsp of soy sauce.
+- Add 1 tsp of cooking wine.
+- Add 2 tsp of sugar.
+- Add 1 tsp of white pepper.
+- Bring to boil and then keep on low heat for 2 hours.
+- Drain the broth into a bowl so you only keep the liquid portion.
+- Cover with plastic wrap and put in refrigerator (or freezer to do it faster) until it forms into a jelly.
+- Cut the jelly into small cubes and keep refrigerated.
+- Place ground pork in a bowl.
+- Add 3 finely sliced green onion stalks.
+- Add some finely minced ginger.
+- Add 1 tbsp of soy sauce.
+- Add 1 tbsp of cooking wine.
+- Add 1/2 tsp of sugar.
+- Add 1/4 tsp of salt.
+- Add 1/4 tsp of white pepper.
+- Add the jelly broth from above.
+- Mix well.
+- 'Tip: Cover wrappers in a bowl with plastic wrap when not actively working with it, or it will dry out.'
+- Place filling in center of wrapper.
+- Make 20 folds to seal the soup dumpling.
+- Twist the top of the dumpling to seal it.
+- Remove excess dough from the seal so there is not too much dough when you bite the top.
+- Bring water to a boil for steaming.
+- Place wrapped soup dumplings into a steamer and cook for 10 minutes on medium heat.
+---

@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset
       xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -7,252 +10,52 @@
 
 <url>
   <loc>https://superjeffc.com/</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
+  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>1.00</priority>
 </url>
 <url>
   <loc>https://superjeffc.com/recipes/</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
+  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>0.85</priority>
 </url>
 <url>
   <loc>https://superjeffc.com/blog/</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
+  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>0.85</priority>
 </url>
 <url>
   <loc>https://superjeffc.com/contact</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
+  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
   <loc>https://superjeffc.com/linear-algebra-helper/</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
+  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
   <loc>https://superjeffc.com/yut/</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
+  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>0.80</priority>
 </url>
-<url>
-  <loc>https://superjeffc.com/blog/2026/01/02/what-does-salmon-really-taste-like</loc>
-  <lastmod>2026-01-02T12:41:29+00:00</lastmod>
+{% assign sorted_posts = site.posts | sort: 'date' %}{% for post in sorted_posts %}<url>
+  <loc>https://superjeffc.com{{ post.url | remove: '.html' }}</loc>
+  <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
   <priority>0.70</priority>
 </url>
-<url>
-  <loc>https://superjeffc.com/blog/2026/01/10/simply-eggs</loc>
-  <lastmod>2026-01-10T12:00:00+00:00</lastmod>
-  <priority>0.70</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/blog/2026/01/18/product-review-elite-gourmet-egg-cooker</loc>
-  <lastmod>2026-01-18T12:00:00+00:00</lastmod>
-  <priority>0.70</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/bagels</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
+{% endfor %}{% assign sorted_recipes = site.recipes | sort: 'url' %}{% for recipe in sorted_recipes %}{% if recipe.published != false %}<url>
+  <loc>https://superjeffc.com{{ recipe.url | remove: '.html' }}</loc>
+  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>0.64</priority>
 </url>
-<url>
-  <loc>https://superjeffc.com/recipes/beef-chow-fun</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/bitter-melon-and-beef</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/blueberry-muffin</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/brownies</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/cantonese-soy-sauce-noodles</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/carrot-cake</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/chicken-and-onion-stir-fry</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/chicken-parmesan</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/chicken-with-ginger-scallion-oil</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/chinese-cabbage-with-vermicelli</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/chinese-claypot-rice</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/chinese-tea-eggs</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/cream-cheese</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/danish-pastry</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/dumplings</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/fried-rice</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/ground-pork-with-string-beans</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/honey-garlic-chicken-wings</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/mapo-tofu</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/oatmeal-energy-bars</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/pad-kra-pao</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/penne-alla-vodka</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/pork-belly-with-bean-curd</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/pork-chops-with-onion</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/purple-potato-latte</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/salmon-teriyaki</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/shanghai-cifan</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/shanghai-wheat-gluten</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/smiling-red-dates</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/soup-dumpling</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/spring-roll</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/steamed-eggs</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/steamed-pork-with-eggs</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/steamed-white-fish</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/tomato-egg-beef</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/vegetables</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/wonton</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/zucchini-with-vermicelli</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
+{% endif %}{% endfor %}<url>
   <loc>https://superjeffc.com/blog/disclaimer</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
+  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>0.50</priority>
 </url>
 <url>
   <loc>https://superjeffc.com/welcome/</loc>
-  <lastmod>2026-11-17T01:00:00+00:00</lastmod>
+  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>0.50</priority>
 </url>
 

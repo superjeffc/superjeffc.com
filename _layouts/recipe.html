@@ -15,6 +15,41 @@
 		{% endif %}
 		{% assign recipe_image = page.image | default: 'https://assets.superjeffc.com/apps/og-preview.jpg' %}
 
+		{% assign serves_label = nil %}
+		{% if page.serves %}
+			{% assign serves_str = page.serves | append: '' | strip %}
+			{% assign serves_lower = serves_str | downcase %}
+			{% if serves_lower contains 'serve' %}
+				{% assign serves_label = serves_str %}
+			{% else %}
+				{% assign serves_label = 'Serves ' | append: serves_str %}
+			{% endif %}
+		{% endif %}
+
+		{% assign iso_total_time = page.iso_time %}
+		{% if iso_total_time == nil and page.time %}
+			{% assign time_lower = page.time | append: '' | downcase | strip %}
+			{% unless time_lower contains '-' or time_lower contains ' to ' %}
+				{% if time_lower contains 'min' %}
+					{% unless time_lower contains 'hour' or time_lower contains 'hr' %}
+						{% assign mins_str = time_lower | remove: 'minutes' | remove: 'minute' | remove: 'mins' | remove: 'min' | strip %}
+						{% assign mins_num = mins_str | plus: 0 %}
+						{% assign mins_check = mins_num | append: '' %}
+						{% if mins_num > 0 and mins_check == mins_str %}
+							{% assign iso_total_time = 'PT' | append: mins_num | append: 'M' %}
+						{% endif %}
+					{% endunless %}
+				{% elsif time_lower contains 'hour' or time_lower contains 'hr' %}
+					{% assign hrs_str = time_lower | remove: 'hours' | remove: 'hour' | remove: 'hrs' | remove: 'hr' | strip %}
+					{% assign hrs_num = hrs_str | plus: 0 %}
+					{% assign hrs_check = hrs_num | append: '' %}
+					{% if hrs_num > 0 and hrs_check == hrs_str %}
+						{% assign iso_total_time = 'PT' | append: hrs_num | append: 'H' %}
+					{% endif %}
+				{% endif %}
+			{% endunless %}
+		{% endif %}
+
 		<meta name="description" content="{{ recipe_desc | escape }}">
 		<meta name="author" content="Jeff Chan">
 		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -53,6 +88,15 @@
 		  "description": {{ recipe_desc | jsonify }},
 		  "url": {{ canonical_url | jsonify }},
 		  "image": [{{ recipe_image | jsonify }}],
+		  {% if iso_total_time %}"totalTime": {{ iso_total_time | jsonify }},{% endif %}
+		  {% if serves_label %}"recipeYield": {{ serves_label | jsonify }},{% endif %}
+		  {% if page.ingredients and page.ingredients.size > 0 %}"recipeIngredient": {{ page.ingredients | jsonify }},{% endif %}
+		  {% if page.steps and page.steps.size > 0 %}"recipeInstructions": [
+		    {% for step in page.steps %}{
+		      "@type": "HowToStep",
+		      "text": {{ step | jsonify }}
+		    }{% unless forloop.last %},{% endunless %}{% endfor %}
+		  ],{% endif %}
 		  "mainEntityOfPage": {
 		    "@type": "WebPage",
 		    "@id": {{ canonical_url | jsonify }}
@@ -74,7 +118,58 @@
 	</head>
 	<body class="recipe-body">
 		<main class="container">
-    		{{ content }}
+		{% if page.ingredients or page.steps %}
+			{% if page.image %}
+			<img src="{{ page.image }}" alt="{{ page.title | escape }}" class="recipe-hero">
+			{% endif %}
+
+			<div class="recipe-container"{% unless page.image %} style="margin-top: 0;"{% endunless %}>
+
+			  <header class="recipe-header">
+			    <h1>{{ page.title | escape }}</h1>
+			    {% if page.time or serves_label %}
+			    <div class="recipe-meta">
+			      {% if page.time %}<span>⏱️ {{ page.time | escape }}</span>{% endif %}
+			      {% if serves_label %}<span>🥣 {{ serves_label | escape }}</span>{% endif %}
+			    </div>
+			    {% endif %}
+			  </header>
+
+			  <div class="recipe-content">
+			    {% if page.ingredients and page.ingredients.size > 0 %}
+			    <aside class="recipe-ingredients">
+			      <h3>Ingredients</h3>
+			      <ul class="ingredient-list">
+			        {% for item in page.ingredients %}
+			        <li><label><input type="checkbox"> <span>{{ item | escape }}</span></label></li>
+			        {% endfor %}
+			      </ul>
+			    </aside>
+			    {% endif %}
+
+			    {% if page.steps and page.steps.size > 0 %}
+			    <section class="recipe-steps">
+			      <h3>Instructions</h3>
+			      <ol class="step-list">
+			        {% for step in page.steps %}
+			        <li>{{ step | escape }}</li>
+			        {% endfor %}
+			      </ol>
+			    </section>
+			    {% endif %}
+			  </div>
+
+			  {% assign extra_content = content | strip %}
+			  {% if extra_content != '' %}
+			  <div class="recipe-notes" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #eee;">
+			    {{ content }}
+			  </div>
+			  {% endif %}
+
+			</div>
+		{% else %}
+			{{ content }}
+		{% endif %}
 		</main>
 		<footer>
     		<ul>
