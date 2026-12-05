@@ -14,23 +14,31 @@ The platform functions as both a software portfolio and an application portal ro
 * **URL**: [https://photography.superjeffc.com](https://photography.superjeffc.com)
 * **Description**: NYC portrait and lifestyle photography showcase featuring iconic location guides and an interactive session booking platform.
 
-### 2. Hot Pot
+### 2. Meridian
+* **URL**: [https://finance.superjeffc.com](https://finance.superjeffc.com)
+* **Description**: A 100% client-side, local-first personal finance and retirement modeling workbench featuring progressive tax math, Monte Carlo simulations, scenario comparisons, and auditable year-by-year ledgers.
+
+### 3. PDF Tools (BentoPDF)
+* **URL**: [https://pdf.superjeffc.com](https://pdf.superjeffc.com)
+* **Description**: A self-hosted, privacy-first BentoPDF toolkit on Cloudflare Workers and R2 to merge, split, compress, edit, and convert PDFs completely locally in the browser.
+
+### 4. Hot Pot
 * **URL**: [https://hotpot.superjeffc.com](https://hotpot.superjeffc.com)
 * **Description**: A cozy, lofi multiplayer virtual hot pot hangout powered by Cloudflare Durable Objects where friends cook ingredients together in real time and chat.
 
-### 3. Word Frog
+### 5. Word Frog
 * **URL**: [https://wordfrog.superjeffc.com](https://wordfrog.superjeffc.com)
 * **Description**: An interactive browser-based word-guessing game designed to test and challenge user vocabulary with engaging gameplay mechanics.
 
-### 4. Big Bowl
+### 6. Big Bowl
 * **URL**: [https://bigbowl.superjeffc.com](https://bigbowl.superjeffc.com)
 * **Description**: A digital multiplayer word party game tailored for group events, parties, and social gatherings.
 
-### 5. Yut (Yut Nori)
+### 7. Yut (Yut Nori)
 * **URL**: [https://yut.superjeffc.com](https://yut.superjeffc.com) / `/yut/`
 * **Description**: A modern digital adaptation of the traditional Korean board game Yut Nori, rendered for web browsers.
 
-### 6. Recipe Collection & Blog
+### 8. Recipe Collection & Blog
 * **URL**: `/recipes/` & `/blog/`
 * **Description**: A static-generated content engine utilizing Jekyll collections to present recipes, cooking techniques, and product reviews.
 
