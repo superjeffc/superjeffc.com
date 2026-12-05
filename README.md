@@ -14,7 +14,7 @@ The platform functions as both a software portfolio and an application portal ro
 * **URL**: [https://photography.superjeffc.com](https://photography.superjeffc.com)
 * **Description**: NYC portrait and lifestyle photography showcase featuring iconic location guides and an interactive session booking platform.
 
-### 2. Meridian
+### 2. FinLab
 * **URL**: [https://finance.superjeffc.com](https://finance.superjeffc.com)
 * **Description**: A 100% client-side, local-first personal finance and retirement modeling workbench featuring progressive tax math, Monte Carlo simulations, scenario comparisons, and auditable year-by-year ledgers.
 
