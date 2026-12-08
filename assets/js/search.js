@@ -1,8 +1,6 @@
 // Define Elements on the page
 const searchInput = document.getElementById('search-input');
 const cards = document.querySelectorAll('.recipe-card');
-const guideCard = document.getElementById('instant-pot-guide-card');
-const recipesSectionHeader = document.getElementById('recipes-section-header');
 const noResults = document.getElementById('no-results');
 const resultsHeader = document.getElementById('results-header');
 const resultsCount = document.getElementById('results-count');
@@ -25,24 +23,9 @@ const updateUI = (term = '') => {
         }
     });
 
-    // Filter the kitchen reference guide banner on relevant search terms
-    let guideMatches = false;
-    if (guideCard) {
-        const keywords = (guideCard.getAttribute('data-keywords') || "").toLowerCase();
-        const tokens = lowerTerm ? lowerTerm.split(/\s+/) : [];
-        guideMatches = tokens.length === 0 || tokens.every(token => keywords.includes(token));
-        guideCard.classList.toggle('hidden', !guideMatches);
-    }
-
     // Update Headers & Counters
     resultsCount.textContent = `${visibleCount} Found`;
     resultsHeader.textContent = trimmedTerm === '' ? "All Recipes" : `Search Results for "${trimmedTerm}"`;
-
-    // Hide the empty recipes section header if only the Instant Pot Guide matched
-    if (recipesSectionHeader) {
-        const hideRecipesHeader = trimmedTerm !== '' && visibleCount === 0 && guideMatches;
-        recipesSectionHeader.classList.toggle('hidden', hideRecipesHeader);
-    }
 
     // Update Navbar total only when the search is empty (initial load/reset)
     if (trimmedTerm === '' && totalCountDisplay) {
@@ -50,7 +33,7 @@ const updateUI = (term = '') => {
     }
 
     // Toggle Empty State
-    if (visibleCount === 0 && !(trimmedTerm !== '' && guideMatches)) {
+    if (visibleCount === 0) {
         noResults.classList.remove('hidden');
     } else {
         noResults.classList.add('hidden');
