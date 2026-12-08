@@ -14,16 +14,6 @@ layout: null
   <priority>1.00</priority>
 </url>
 <url>
-  <loc>https://superjeffc.com/recipes/</loc>
-  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  <priority>0.85</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/recipes/instant-pot</loc>
-  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  <priority>0.75</priority>
-</url>
-<url>
   <loc>https://superjeffc.com/blog/</loc>
   <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>0.85</priority>
@@ -48,12 +38,7 @@ layout: null
   <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
   <priority>0.70</priority>
 </url>
-{% endfor %}{% assign sorted_recipes = site.recipes | sort: 'url' %}{% for recipe in sorted_recipes %}{% if recipe.published != false %}<url>
-  <loc>https://superjeffc.com{{ recipe.url | remove: '.html' }}</loc>
-  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  <priority>0.64</priority>
-</url>
-{% endif %}{% endfor %}<url>
+{% endfor %}<url>
   <loc>https://superjeffc.com/blog/disclaimer</loc>
   <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>0.50</priority>

@@ -35,8 +35,8 @@ The platform functions as both a software portfolio and an application portal ro
 * **Description**: A modern digital adaptation of the traditional Korean board game Yut Nori, rendered for web browsers.
 
 ### 7. Recipe Collection & Blog
-* **URL**: `/recipes/` & `/blog/`
-* **Description**: A static-generated content engine utilizing Jekyll collections to present recipes, cooking techniques, and product reviews.
+* **URL**: [https://recipes.superjeffc.com](https://recipes.superjeffc.com) & `/blog/`
+* **Description**: A standalone recipes PWA & Instant Pot guide at `recipes.superjeffc.com`, paired with the Unsalted & Unsweetened cooking blog.
 
 ---
 
@@ -56,15 +56,13 @@ The platform functions as both a software portfolio and an application portal ro
 ├── _config.yml               # Jekyll configuration and collection definitions
 ├── _headers                  # Security and caching headers configuration
 ├── _includes/                # Reusable HTML snippets (navigation, schema)
-├── _layouts/                 # Jekyll page templates (default, blog, recipe, app)
+├── _layouts/                 # Jekyll page templates (default, blog, app)
 ├── _posts/                   # Technical and general blog posts
-├── _recipes/                 # Recipe collection content files
 ├── assets/                   # Static assets (images, compiled CSS, icons)
 ├── blog/                     # Blog landing section
 ├── contact.html              # Contact information page
 ├── index.html                # Main landing page featuring project showcase
 ├── package.json              # Node.js dependencies (Tailwind CSS v4)
-├── recipes/                  # Recipe index page
 ├── src/                      # Source CSS files (Tailwind directives)
 └── yut/                      # Yut game landing page
 ```

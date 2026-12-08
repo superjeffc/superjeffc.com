@@ -8,15 +8,6 @@ permalink: /blog/:year/:month/:day/:title.html
 theme: minima
 favicon_path: favicon.ico
 repository: superjeffc/superjeffc.github.io
-collections:
-  recipes:
-    output: true
-    permalink: /recipes/:name.html
-defaults:
-  - scope:
-      path: ""
-      type: "recipes"
-    values:
-      layout: "recipe"
 include:
   - _headers
+  - _redirects
