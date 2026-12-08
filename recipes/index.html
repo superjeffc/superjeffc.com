@@ -99,8 +99,14 @@ layout: null
                         Jeff's Kitchen
                     </span>
                 </div>
-                <div class="hidden md:block text-sm text-slate-500">
-                    <span id="total-count">0</span> delicious recipes
+                <div class="flex items-center gap-4">
+                    <a href="/recipes/instant-pot" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M12 2v3"/></svg>
+                        Instant Pot Guide
+                    </a>
+                    <div class="hidden md:block text-sm text-slate-500">
+                        <span id="total-count">0</span> delicious recipes
+                    </div>
                 </div>
             </div>
         </div>
@@ -137,7 +143,33 @@ layout: null
 
     <!-- Content Grid -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="flex items-center justify-between mb-8">
+        <!-- Kitchen Reference Banner -->
+        <a
+            id="instant-pot-guide-card"
+            href="/recipes/instant-pot"
+            data-keywords="instant pot pressure cooker cooking guide times water ratio settings npr natural pressure release grains quinoa white rice purple rice black rice wild rice vegetables purple potatoes whole cubed halved poultry chicken drumsticks trader joe's fresh thawed frozen"
+            class="group mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 hover:border-orange-300 hover:shadow-md transition-all duration-300"
+        >
+            <div class="flex items-start sm:items-center gap-4">
+                <div class="shrink-0 bg-orange-100 text-orange-600 p-3 rounded-xl group-hover:bg-orange-500 group-hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M12 2v3"/></svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h2 class="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition-colors">Instant Pot Cooking Guide</h2>
+                        <span class="bg-orange-100 text-orange-700 px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wide">Quick Reference</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600">
+                        Cooking times, water amounts, and pressure release settings for grains, purple potatoes, and chicken drumsticks.
+                    </p>
+                </div>
+            </div>
+            <div class="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-orange-600 group-hover:translate-x-1 transition-transform">
+                Open Guide <span aria-hidden="true">→</span>
+            </div>
+        </a>
+
+        <div id="recipes-section-header" class="flex items-center justify-between mb-8">
             <h2 class="text-2xl font-bold text-slate-800" id="results-header">All Recipes</h2>
             <span id="results-count" class="bg-orange-100 text-orange-700 py-1 px-3 rounded-full text-xs font-semibold uppercase tracking-wide">
                 0 Found

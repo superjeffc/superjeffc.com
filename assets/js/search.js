@@ -1,6 +1,8 @@
 // Define Elements on the page
 const searchInput = document.getElementById('search-input');
 const cards = document.querySelectorAll('.recipe-card');
+const guideCard = document.getElementById('instant-pot-guide-card');
+const recipesSectionHeader = document.getElementById('recipes-section-header');
 const noResults = document.getElementById('no-results');
 const resultsHeader = document.getElementById('results-header');
 const resultsCount = document.getElementById('results-count');
@@ -9,7 +11,8 @@ const totalCountDisplay = document.getElementById('total-count');
 // Updates counts and visibility
 const updateUI = (term = '') => {
     let visibleCount = 0;
-    const lowerTerm = term.toLowerCase();
+    const trimmedTerm = term.trim();
+    const lowerTerm = trimmedTerm.toLowerCase();
 
     cards.forEach(card => {
         const title = (card.getAttribute('data-title') || "").toLowerCase();
@@ -22,17 +25,32 @@ const updateUI = (term = '') => {
         }
     });
 
+    // Filter the kitchen reference guide banner on relevant search terms
+    let guideMatches = false;
+    if (guideCard) {
+        const keywords = (guideCard.getAttribute('data-keywords') || "").toLowerCase();
+        const tokens = lowerTerm ? lowerTerm.split(/\s+/) : [];
+        guideMatches = tokens.length === 0 || tokens.every(token => keywords.includes(token));
+        guideCard.classList.toggle('hidden', !guideMatches);
+    }
+
     // Update Headers & Counters
     resultsCount.textContent = `${visibleCount} Found`;
-    resultsHeader.textContent = term === '' ? "All Recipes" : `Search Results for "${term}"`;
+    resultsHeader.textContent = trimmedTerm === '' ? "All Recipes" : `Search Results for "${trimmedTerm}"`;
+
+    // Hide the empty recipes section header if only the Instant Pot Guide matched
+    if (recipesSectionHeader) {
+        const hideRecipesHeader = trimmedTerm !== '' && visibleCount === 0 && guideMatches;
+        recipesSectionHeader.classList.toggle('hidden', hideRecipesHeader);
+    }
 
     // Update Navbar total only when the search is empty (initial load/reset)
-    if (term === '' && totalCountDisplay) {
+    if (trimmedTerm === '' && totalCountDisplay) {
         totalCountDisplay.textContent = visibleCount;
     }
 
     // Toggle Empty State
-    if (visibleCount === 0) {
+    if (visibleCount === 0 && !(trimmedTerm !== '' && guideMatches)) {
         noResults.classList.remove('hidden');
     } else {
         noResults.classList.add('hidden');
@@ -40,7 +58,7 @@ const updateUI = (term = '') => {
 };
 
 // 3. Event Listeners
-searchInput?.addEventListener('keyup', (e) => {
+searchInput?.addEventListener('input', (e) => {
     updateUI(e.target.value);
 });
 
