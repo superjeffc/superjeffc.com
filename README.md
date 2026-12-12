@@ -22,19 +22,27 @@ The platform functions as both a software portfolio and an application portal ro
 * **URL**: [https://hotpot.superjeffc.com](https://hotpot.superjeffc.com)
 * **Description**: A cozy, lofi multiplayer virtual hot pot hangout powered by Cloudflare Durable Objects where friends cook ingredients together in real time and chat.
 
-### 4. Word Frog
+### 4. Cat Ladder
+* **URL**: [https://catladder.superjeffc.com](https://catladder.superjeffc.com)
+* **Description**: A 2-to-16-player couch co-op puzzle platformer powered by Cloudflare Durable Objects where friends stack cats on a shared screen using smartphone touch controllers.
+
+### 5. Gale Isle
+* **URL**: [https://gale.superjeffc.com](https://gale.superjeffc.com)
+* **Description**: A multiplayer 3D open-world floating island voxel sandbox built with Three.js and Cloudflare Durable Objects featuring climbing, gliding, building, and elemental abilities.
+
+### 6. Word Frog
 * **URL**: [https://wordfrog.superjeffc.com](https://wordfrog.superjeffc.com)
 * **Description**: An interactive browser-based word-guessing game designed to test and challenge user vocabulary with engaging gameplay mechanics.
 
-### 5. Big Bowl
+### 7. Big Bowl
 * **URL**: [https://bigbowl.superjeffc.com](https://bigbowl.superjeffc.com)
 * **Description**: A digital multiplayer word party game tailored for group events, parties, and social gatherings.
 
-### 6. Yut (Yut Nori)
+### 8. Yut (Yut Nori)
 * **URL**: [https://yut.superjeffc.com](https://yut.superjeffc.com) / `/yut/`
 * **Description**: A modern digital adaptation of the traditional Korean board game Yut Nori, rendered for web browsers.
 
-### 7. Recipe Collection & Blog
+### 9. Recipe Collection & Blog
 * **URL**: [https://recipes.superjeffc.com](https://recipes.superjeffc.com) & `/blog/`
 * **Description**: A standalone recipes PWA & Instant Pot guide at `recipes.superjeffc.com`, paired with the Unsalted & Unsweetened cooking blog.
 
