@@ -46,6 +46,10 @@ The platform functions as both a software portfolio and an application portal ro
 * **URL**: [https://recipes.superjeffc.com](https://recipes.superjeffc.com) & `/blog/`
 * **Description**: A standalone recipes PWA & Instant Pot guide at `recipes.superjeffc.com`, paired with the Unsalted & Unsweetened cooking blog.
 
+### Self-Hosted Open-Source Tools
+* **PDF Tools** ([https://pdf.superjeffc.com](https://pdf.superjeffc.com)): Self-hosted [BentoPDF](https://www.bentopdf.com/) instance to merge, split, compress, and convert PDFs locally in the browser.
+* **Draw** ([https://draw.superjeffc.com](https://draw.superjeffc.com)): Self-hosted [Excalidraw](https://excalidraw.com/) whiteboard and diagramming canvas with local multi-board storage.
+
 ---
 
 ## Technical Stack & Architecture
