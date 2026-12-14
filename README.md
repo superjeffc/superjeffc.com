@@ -26,29 +26,29 @@ The platform functions as both a software portfolio and an application portal ro
 
 ### Games & Multiplayer
 
-#### 4. Gale Isle
-* **URL**: [https://gale.superjeffc.com](https://gale.superjeffc.com)
-* **Description**: A multiplayer 3D open-world floating island voxel sandbox built with Three.js and Cloudflare Durable Objects featuring climbing, gliding, building, and elemental abilities.
-
-#### 5. Cat Crew
+#### 4. Cat Crew
 * **URL**: [https://catcrew.superjeffc.com](https://catcrew.superjeffc.com)
 * **Description**: A 2-to-16-player couch co-op puzzle platformer powered by Cloudflare Durable Objects where friends stack cats, battle bosses, and play together on a shared screen using smartphone touch controllers.
 
-#### 6. Hot Pot
+#### 5. Hot Pot
 * **URL**: [https://hotpot.superjeffc.com](https://hotpot.superjeffc.com)
 * **Description**: A cozy, lofi multiplayer virtual hot pot hangout powered by Cloudflare Durable Objects where friends cook ingredients together in real time and chat.
 
-#### 7. Word Frog
+#### 6. Word Frog
 * **URL**: [https://wordfrog.superjeffc.com](https://wordfrog.superjeffc.com)
 * **Description**: An interactive browser-based word-guessing game designed to test and challenge user vocabulary with engaging gameplay mechanics.
 
-#### 8. Big Bowl
+#### 7. Big Bowl
 * **URL**: [https://bigbowl.superjeffc.com](https://bigbowl.superjeffc.com)
 * **Description**: A digital multiplayer word party game tailored for group events, parties, and social gatherings.
 
-#### 9. Yut (Yut Nori)
+#### 8. Yut (Yut Nori)
 * **URL**: [https://yut.superjeffc.com](https://yut.superjeffc.com) / `/yut/`
 * **Description**: A modern digital adaptation of the traditional Korean board game Yut Nori, rendered for web browsers.
+
+#### 9. Gale Isle
+* **URL**: [https://gale.superjeffc.com](https://gale.superjeffc.com)
+* **Description**: A multiplayer 3D open-world floating island voxel sandbox built with Three.js and Cloudflare Durable Objects featuring climbing, gliding, building, and elemental abilities.
 
 ### Self-Hosted Open-Source Tools
 * **PDF Tools** ([https://pdf.superjeffc.com](https://pdf.superjeffc.com)): Self-hosted [BentoPDF](https://www.bentopdf.com/) instance to merge, split, compress, and convert PDFs locally in the browser.
