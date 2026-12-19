@@ -28,7 +28,7 @@ The platform functions as both a software portfolio and an application portal ro
 
 #### 4. Cat Crew
 * **URL**: [https://catcrew.superjeffc.com](https://catcrew.superjeffc.com)
-* **Description**: A 2-to-16-player couch co-op puzzle platformer powered by Cloudflare Durable Objects where friends stack cats, battle bosses, and play together on a shared screen using smartphone touch controllers.
+* **Description**: A 1-to-16-player couch co-op puzzle platformer powered by Cloudflare Durable Objects where friends stack cats, battle bosses, and play together on a shared screen using smartphone touch controllers.
 
 #### 5. Hot Pot
 * **URL**: [https://hotpot.superjeffc.com](https://hotpot.superjeffc.com)
