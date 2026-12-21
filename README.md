@@ -46,7 +46,11 @@ The platform functions as both a software portfolio and an application portal ro
 * **URL**: [https://yut.superjeffc.com](https://yut.superjeffc.com) / `/yut/`
 * **Description**: A modern digital adaptation of the traditional Korean board game Yut Nori, rendered for web browsers.
 
-#### 9. Gale Isle
+#### 9. Toybox
+* **URL**: [https://toybox.superjeffc.com](https://toybox.superjeffc.com)
+* **Description**: A mobile-first turn-based engine-builder powered by Cloudflare Durable Objects where collectors draft pastel tokens, buy designer matte-vinyl art toys, and claim Showcase Shelves in solo, pass-and-play, or online matches.
+
+#### 10. Gale Isle
 * **URL**: [https://gale.superjeffc.com](https://gale.superjeffc.com)
 * **Description**: A multiplayer 3D open-world floating island voxel sandbox built with Three.js and Cloudflare Durable Objects featuring climbing, gliding, building, and elemental abilities.
 
