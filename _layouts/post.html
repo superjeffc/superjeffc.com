@@ -30,8 +30,10 @@
 		<meta name="twitter:description" content="{{ desc | escape }}">
 		<meta name="twitter:image" content="{{ post_image }}">
 
+		<meta name="theme-color" content="#fdfcf8" data-light="#fdfcf8" data-dark="#161815" />
+		{% include theme-init.html %}
 		<link rel="stylesheet" type="text/css" href="/assets/css/style.min.css">
-		<meta name="theme-color" content="#2563eb" />
+		<script src="/assets/js/theme.js" defer></script>
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -74,9 +76,10 @@
 		<main class="blog-body">
 			<nav class="blog-nav">
 				<a href="{{ '/blog/' | relative_url }}" class="back-link">← back to feed</a>
-				<div style="display:flex; gap: 20px;">
-					<a href="https://recipes.superjeffc.com" class="back-link" style="color:#2c2c2c">recipes</a>
-					<a href="/welcome/" class="back-link" style="color:#2c2c2c">about</a>
+				<div class="blog-nav-actions">
+					<a href="https://recipes.superjeffc.com" class="back-link nav-link-secondary">recipes</a>
+					<a href="/welcome/" class="back-link nav-link-secondary">about</a>
+					{% include theme-toggle.html variant="blog" %}
 				</div>
 			</nav>
 

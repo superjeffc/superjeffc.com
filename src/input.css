@@ -1,11 +1,57 @@
 @import "tailwindcss";
 
+/*
+ * Support manual theme override via [data-theme="dark" | "light"] on <html>,
+ * while automatically following system prefers-color-scheme when no explicit
+ * light override is set (including when JavaScript is disabled).
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   @keyframes blob {
     0% { transform: translate(0px, 0px) scale(1); }
     33% { transform: translate(30px, -50px) scale(1.1); }
     66% { transform: translate(-20px, 20px) scale(0.9); }
     100% { transform: translate(0px, 0px) scale(1); }
+  }
+}
+
+/* Native browser UI color scheme & overscroll canvas */
+:root {
+  color-scheme: light;
+  background-color: #f8fafc;
+}
+
+:root:has(.blog-body) {
+  background-color: #fdfcf8;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: #0b1120;
+}
+
+:root[data-theme="dark"]:has(.blog-body) {
+  background-color: #161815;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    background-color: #0b1120;
+  }
+
+  :root:not([data-theme="light"]):has(.blog-body) {
+    background-color: #161815;
   }
 }
 
@@ -30,14 +76,151 @@ body.has-bg::before {
     background: url("/assets/images/harpa_ceiling.webp") no-repeat center center;
     background-size: cover;
     transform: translateZ(0);
+    transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+:root[data-theme="dark"] body.has-bg::before {
+    filter: brightness(0.52) contrast(3.1) brightness(0.26);
+    opacity: 0.34;
+    mix-blend-mode: screen;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body.has-bg::before {
+        filter: brightness(0.52) contrast(3.1) brightness(0.26);
+        opacity: 0.34;
+        mix-blend-mode: screen;
+    }
+}
+
+/* Site-wide 3-state Theme Toggle */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 9999px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 28px;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.theme-toggle-btn svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+
+.theme-toggle-btn:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+.theme-toggle--default {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(203, 213, 225, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.theme-toggle--default .theme-toggle-btn {
+    color: #64748b;
+}
+
+.theme-toggle--default .theme-toggle-btn:hover {
+    color: #0f172a;
+}
+
+:root[data-theme-preference="system"] .theme-toggle--default .theme-toggle-btn[data-theme-option="system"],
+:root[data-theme-preference="light"] .theme-toggle--default .theme-toggle-btn[data-theme-option="light"],
+:root[data-theme-preference="dark"] .theme-toggle--default .theme-toggle-btn[data-theme-option="dark"],
+.theme-toggle--default .theme-toggle-btn[aria-checked="true"] {
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
+}
+
+:root[data-theme="dark"] .theme-toggle--default {
+    background: rgba(15, 23, 42, 0.82);
+    border-color: rgba(51, 65, 85, 0.85);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="dark"] .theme-toggle--default .theme-toggle-btn {
+    color: #94a3b8;
+}
+
+:root[data-theme="dark"] .theme-toggle--default .theme-toggle-btn:hover {
+    color: #f8fafc;
+}
+
+:root[data-theme="dark"][data-theme-preference="system"] .theme-toggle--default .theme-toggle-btn[data-theme-option="system"],
+:root[data-theme="dark"][data-theme-preference="light"] .theme-toggle--default .theme-toggle-btn[data-theme-option="light"],
+:root[data-theme="dark"][data-theme-preference="dark"] .theme-toggle--default .theme-toggle-btn[data-theme-option="dark"],
+:root[data-theme="dark"] .theme-toggle--default .theme-toggle-btn[aria-checked="true"] {
+    background: #334155;
+    color: #f8fafc;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle--default {
+        background: rgba(15, 23, 42, 0.82);
+        border-color: rgba(51, 65, 85, 0.85);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    :root:not([data-theme="light"]) .theme-toggle--default .theme-toggle-btn {
+        color: #94a3b8;
+    }
+
+    :root:not([data-theme="light"]) .theme-toggle--default .theme-toggle-btn:hover {
+        color: #f8fafc;
+    }
+
+    :root:not([data-theme="light"])[data-theme-preference="system"] .theme-toggle--default .theme-toggle-btn[data-theme-option="system"],
+    :root:not([data-theme="light"])[data-theme-preference="dark"] .theme-toggle--default .theme-toggle-btn[data-theme-option="dark"],
+    :root:not([data-theme="light"]) .theme-toggle--default .theme-toggle-btn[aria-checked="true"] {
+        background: #334155;
+        color: #f8fafc;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
 }
 
 /* Scoped Blog and Blog Post Styles */
 .blog-body {
     --bg-color: #fdfcf8;
+    --surface-color: #ffffff;
+    --surface-subtle: #f9f9f6;
+    --surface-cta: #f9f9f9;
     --text-color: #2c2c2c;
+    --text-body: #333333;
+    --text-secondary: #444444;
+    --text-muted: #767676;
     --accent-color: #5d6d54; /* Sage Green */
     --border-color: #e0e0e0;
+    --subscribe-bg: #5d6d54;
+    --subscribe-text: #ffffff;
+    --input-bg: #ffffff;
+    --input-text: #333333;
+    --btn-bg: #2c2c2c;
+    --btn-text: #ffffff;
+    --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    --toggle-active-bg: #5d6d54;
+    --toggle-active-text: #ffffff;
     --font-serif: 'Georgia', serif;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
@@ -47,6 +230,25 @@ body.has-bg::before {
     line-height: 1.7;
     margin: 0;
 
+    .theme-toggle--blog {
+        background: var(--surface-color);
+        border: 1px solid var(--border-color);
+    }
+
+    .theme-toggle--blog .theme-toggle-btn {
+        color: var(--text-muted);
+        width: 28px;
+        height: 26px;
+    }
+
+    .theme-toggle--blog .theme-toggle-btn:hover {
+        color: var(--text-color);
+    }
+
+    .theme-toggle--blog .theme-toggle-btn:focus-visible {
+        outline-color: var(--accent-color);
+    }
+
     nav.blog-nav {
         max-width: 1100px;
         margin: 0 auto;
@@ -54,6 +256,13 @@ body.has-bg::before {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 16px;
+    }
+
+    .blog-nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
     }
 
     .back-link {
@@ -61,6 +270,18 @@ body.has-bg::before {
         color: var(--accent-color);
         font-size: 0.85rem;
         letter-spacing: 0.5px;
+        transition: color 0.2s ease, opacity 0.2s ease;
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+
+    .nav-link-secondary {
+        color: var(--text-color);
+        &:hover {
+            color: var(--accent-color);
+            opacity: 1;
+        }
     }
 
     header.blog-header {
@@ -98,11 +319,11 @@ body.has-bg::before {
     }
 
     .mission {
-        background: white;
+        background: var(--surface-color);
         padding: 60px;
         border: 1px solid var(--border-color);
         margin: 40px 0 80px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        box-shadow: var(--card-shadow);
 
         h2 {
             font-family: var(--font-serif);
@@ -110,11 +331,12 @@ body.has-bg::before {
             margin-top: 0;
             font-weight: 400;
             text-transform: lowercase;
+            color: var(--text-color);
         }
 
         p {
             font-size: 1.2rem;
-            color: #444;
+            color: var(--text-secondary);
             margin-bottom: 0;
             max-width: 800px;
         }
@@ -133,7 +355,7 @@ body.has-bg::before {
     }
 
     .icon-box {
-        background: #fff;
+        background: var(--surface-color);
         border: 1px solid var(--border-color);
         padding: 18px;
         display: flex;
@@ -147,7 +369,7 @@ body.has-bg::before {
         font-size: 0.8rem;
         text-transform: uppercase;
         letter-spacing: 1.5px;
-        color: #888;
+        color: var(--text-muted);
     }
 
     .article-info h3 {
@@ -157,16 +379,19 @@ body.has-bg::before {
         font-weight: 400;
         line-height: 1.2;
         text-transform: lowercase;
+        color: var(--text-color);
+        transition: color 0.2s ease;
     }
 
     .article-info p {
         font-size: 1.1rem;
         max-width: 700px;
+        color: var(--text-secondary);
     }
 
     .subscribe-break {
-        background: var(--accent-color);
-        color: white;
+        background: var(--subscribe-bg);
+        color: var(--subscribe-text);
         padding: 80px 40px;
         margin: 100px 0;
         text-align: center;
@@ -190,23 +415,27 @@ body.has-bg::before {
 
         input {
             padding: 15px 20px;
-            border: none;
+            border: 1px solid var(--border-color);
             width: 100%;
             max-width: 350px;
             font-size: 1rem;
             box-sizing: border-box;
-            color: #333;
+            background: var(--input-bg);
+            color: var(--input-text);
         }
 
         button {
-            background: #2c2c2c;
-            color: white;
+            background: var(--btn-bg);
+            color: var(--btn-text);
             border: none;
             padding: 15px 30px;
             cursor: pointer;
             font-weight: bold;
-            transition: background 0.2s;
+            transition: opacity 0.2s ease;
             font-size: 1rem;
+            &:hover {
+                opacity: 0.9;
+            }
         }
     }
 
@@ -216,7 +445,7 @@ body.has-bg::before {
         border-top: 1px solid var(--border-color);
         margin-top: 120px;
         font-size: 0.9rem;
-        color: #888;
+        color: var(--text-muted);
     }
 
     /* Post Layout Specific Styles */
@@ -242,7 +471,7 @@ body.has-bg::before {
 
     .post-meta {
         font-size: 0.85rem;
-        color: #888;
+        color: var(--text-muted);
         letter-spacing: 1px;
         text-transform: uppercase;
     }
@@ -251,7 +480,7 @@ body.has-bg::before {
         font-family: var(--font-sans);
         font-size: 1.2rem;
         line-height: 1.8;
-        color: #333;
+        color: var(--text-body);
 
         & > p:first-of-type {
             font-family: var(--font-serif);
@@ -272,8 +501,34 @@ body.has-bg::before {
         h2 { font-size: 2.2rem; }
         h3 { font-size: 1.8rem; }
 
+        h4 {
+            font-family: var(--font-serif);
+            color: var(--text-color);
+            font-size: 1.35rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 400;
+        }
+
         p {
             margin-bottom: 1.8rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: opacity 0.2s ease;
+            &:hover {
+                opacity: 0.75;
+            }
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 3rem 0;
         }
 
         strong {
@@ -299,12 +554,12 @@ body.has-bg::before {
         blockquote {
             margin: 4rem 0;
             padding: 10px 40px;
-            border-left: 1px solid var(--accent-color);
+            border-left: 2px solid var(--accent-color);
             font-family: var(--font-serif);
             font-style: italic;
             font-size: 1.4rem;
-            color: #555;
-            background-color: #f9f9f6;
+            color: var(--text-secondary);
+            background-color: var(--surface-subtle);
         }
 
         img {
@@ -312,20 +567,24 @@ body.has-bg::before {
             height: auto;
             display: block;
             margin: 3rem auto;
-            border-radius: 2px;
+            border-radius: 4px;
         }
     }
 
     .post-footer-cta {
         margin-top: 50px;
         padding: 24px;
-        background-color: #f9f9f9;
+        background-color: var(--surface-cta);
+        border: 1px solid var(--border-color);
         border-radius: 8px;
         border-left: 4px solid var(--accent-color);
         p {
             margin: 0;
             line-height: 1.6;
-            color: #444;
+            color: var(--text-secondary);
+        }
+        strong {
+            color: var(--text-color);
         }
         a {
             font-weight: 600;
@@ -333,12 +592,21 @@ body.has-bg::before {
             text-underline-offset: 4px;
             transition: opacity 0.2s ease;
             &:hover {
-                opacity: 0.7;
+                opacity: 0.75;
             }
         }
     }
 
     @media (max-width: 800px) {
+        nav.blog-nav {
+            flex-wrap: wrap;
+            row-gap: 12px;
+        }
+
+        .blog-nav-actions {
+            gap: 12px;
+        }
+
         nav.blog-nav,
         header.blog-header,
         .container,
@@ -385,6 +653,60 @@ body.has-bg::before {
     }
 }
 
+:root[data-theme-preference="system"] .blog-body .theme-toggle--blog .theme-toggle-btn[data-theme-option="system"],
+:root[data-theme-preference="light"] .blog-body .theme-toggle--blog .theme-toggle-btn[data-theme-option="light"],
+:root[data-theme-preference="dark"] .blog-body .theme-toggle--blog .theme-toggle-btn[data-theme-option="dark"],
+.blog-body .theme-toggle--blog .theme-toggle-btn[aria-checked="true"] {
+    background: var(--toggle-active-bg);
+    color: var(--toggle-active-text);
+}
+
+:root[data-theme="dark"] .blog-body {
+    --bg-color: #161815;
+    --surface-color: #1f221d;
+    --surface-subtle: #1b1e1a;
+    --surface-cta: #1f221d;
+    --text-color: #eceae2;
+    --text-body: #d4d2ca;
+    --text-secondary: #c5c3ba;
+    --text-muted: #989a90;
+    --accent-color: #96ae88;
+    --border-color: #2f342d;
+    --subscribe-bg: #273223;
+    --subscribe-text: #f3f2ec;
+    --input-bg: #161815;
+    --input-text: #eceae2;
+    --btn-bg: #96ae88;
+    --btn-text: #161815;
+    --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    --toggle-active-bg: #364132;
+    --toggle-active-text: #eceae2;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .blog-body {
+        --bg-color: #161815;
+        --surface-color: #1f221d;
+        --surface-subtle: #1b1e1a;
+        --surface-cta: #1f221d;
+        --text-color: #eceae2;
+        --text-body: #d4d2ca;
+        --text-secondary: #c5c3ba;
+        --text-muted: #989a90;
+        --accent-color: #96ae88;
+        --border-color: #2f342d;
+        --subscribe-bg: #273223;
+        --subscribe-text: #f3f2ec;
+        --input-bg: #161815;
+        --input-text: #eceae2;
+        --btn-bg: #96ae88;
+        --btn-text: #161815;
+        --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+        --toggle-active-bg: #364132;
+        --toggle-active-text: #eceae2;
+    }
+}
+
 #status-message {
     margin-top: 15px;
     padding: 10px;
@@ -395,6 +717,14 @@ body.has-bg::before {
 
 .visible-success { display: block !important; background: #d1fae5; color: #065f46; }
 .visible-error { display: block !important; background: #fee2e2; color: #991b1b; }
+
+:root[data-theme="dark"] .visible-success { background: #064e3b; color: #a7f3d0; }
+:root[data-theme="dark"] .visible-error { background: #7f1d1d; color: #fecaca; }
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .visible-success { background: #064e3b; color: #a7f3d0; }
+    :root:not([data-theme="light"]) .visible-error { background: #7f1d1d; color: #fecaca; }
+}
 
 .cf-turnstile {
     display: flex;

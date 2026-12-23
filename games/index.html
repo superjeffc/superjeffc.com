@@ -5,42 +5,42 @@ description: "Play free browser-based multiplayer games, cozy hangouts, word puz
 ---
 
 <div class="flex flex-col items-start gap-4">
-    <a href="/" id="back-to-home" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">
+    <a href="/" id="back-to-home" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
         <span aria-hidden="true" class="inline-block transform group-hover:-translate-x-1 transition-transform duration-200">&larr;</span>
         Back to Jeff Chan
     </a>
 
-    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">Games &amp; Multiplayer</h1>
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">Games &amp; Multiplayer</h1>
 
-    <p class="text-lg md:text-xl text-slate-700 leading-relaxed max-w-3xl">
+    <p class="text-lg md:text-xl text-slate-700 dark:text-slate-300 leading-relaxed max-w-3xl">
         Browser-based multiplayer games, cozy hangouts, and tabletop puzzles built to jump right into with friends — no downloads or accounts required.
     </p>
 
     <div class="flex flex-wrap items-center justify-between gap-4 w-full pt-2">
         <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter games by play style" id="games-filter-bar">
-            <button type="button" data-filter="all" aria-pressed="true" id="filter-all" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-slate-900 text-white border-slate-900 shadow-sm">
+            <button type="button" data-filter="all" aria-pressed="true" id="filter-all" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-slate-900 text-white border-slate-900 shadow-sm dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100">
                 All <span class="ml-1 opacity-75">{{ site.data.games.size }}</span>
             </button>
-            <button type="button" data-filter="multiplayer" aria-pressed="false" id="filter-multiplayer" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-white/90 text-slate-700 border-slate-200/90 hover:border-slate-300 hover:text-slate-900">
+            <button type="button" data-filter="multiplayer" aria-pressed="false" id="filter-multiplayer" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-white/90 text-slate-700 border-slate-200/90 hover:border-slate-300 hover:text-slate-900 dark:bg-slate-900/80 dark:text-slate-300 dark:border-slate-700/80 dark:hover:border-slate-600 dark:hover:text-slate-100">
                 Multiplayer
             </button>
-            <button type="button" data-filter="board-word" aria-pressed="false" id="filter-board-word" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-white/90 text-slate-700 border-slate-200/90 hover:border-slate-300 hover:text-slate-900">
+            <button type="button" data-filter="board-word" aria-pressed="false" id="filter-board-word" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-white/90 text-slate-700 border-slate-200/90 hover:border-slate-300 hover:text-slate-900 dark:bg-slate-900/80 dark:text-slate-300 dark:border-slate-700/80 dark:hover:border-slate-600 dark:hover:text-slate-100">
                 Board &amp; Word
             </button>
-            <button type="button" data-filter="solo" aria-pressed="false" id="filter-solo" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-white/90 text-slate-700 border-slate-200/90 hover:border-slate-300 hover:text-slate-900">
+            <button type="button" data-filter="solo" aria-pressed="false" id="filter-solo" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-white/90 text-slate-700 border-slate-200/90 hover:border-slate-300 hover:text-slate-900 dark:bg-slate-900/80 dark:text-slate-300 dark:border-slate-700/80 dark:hover:border-slate-600 dark:hover:text-slate-100">
                 Solo-Friendly
             </button>
         </div>
 
-        <span id="games-visible-count" class="text-sm font-medium text-slate-500">{{ site.data.games.size }} games</span>
+        <span id="games-visible-count" class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ site.data.games.size }} games</span>
     </div>
 </div>
 
 <section class="mt-8" aria-label="All games" id="catalog-games-section">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="games-catalog-grid">
         {% for game in site.data.games %}
-        <a href="{{ game.url }}" target="_blank" rel="noopener noreferrer" id="game-card-{{ game.id }}" data-catalog-card data-tags="{{ game.tags | join: ' ' }}" class="group flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 backdrop-blur-sm shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <div class="aspect-[1200/630] w-full overflow-hidden bg-slate-100 border-b border-slate-200/70">
+        <a href="{{ game.url }}" target="_blank" rel="noopener noreferrer" id="game-card-{{ game.id }}" data-catalog-card data-tags="{{ game.tags | join: ' ' }}" class="group flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm shadow-sm hover:shadow-lg dark:hover:shadow-black/40 hover:-translate-y-1 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400">
+            <div class="aspect-[1200/630] w-full overflow-hidden bg-slate-100 dark:bg-slate-800 border-b border-slate-200/70 dark:border-slate-800">
                 <img
                     src="{{ game.image }}"
                     alt="{{ game.alt }}"
@@ -54,24 +54,24 @@ description: "Play free browser-based multiplayer games, cozy hangouts, word puz
             <div class="p-5 sm:p-6 flex flex-col justify-between flex-grow gap-5">
                 <div class="flex flex-col gap-2.5">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="text-xs font-medium text-slate-600 bg-slate-100/90 border border-slate-200/70 px-2.5 py-0.5 rounded-full">{{ game.players }}</span>
-                        <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200/60 px-2.5 py-0.5 rounded-full">{{ game.mode }}</span>
+                        <span class="text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/80 px-2.5 py-0.5 rounded-full">{{ game.players }}</span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 px-2.5 py-0.5 rounded-full">{{ game.mode }}</span>
                     </div>
 
-                    <h2 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                    <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                         {{ game.name }}
                     </h2>
 
-                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
                         {{ game.description }}
                     </p>
                 </div>
 
-                <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
-                    <span class="text-blue-600 font-bold group-hover:text-blue-700 flex items-center gap-1 text-base">
+                <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <span class="text-blue-600 dark:text-blue-400 font-bold group-hover:text-blue-700 dark:group-hover:text-blue-300 flex items-center gap-1 text-base">
                         {{ game.cta }} <span aria-hidden="true" class="inline-block transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
                     </span>
-                    <span class="hidden sm:inline font-mono text-xs text-slate-400 group-hover:text-blue-600 transition-colors">{{ game.domain }}</span>
+                    <span class="hidden sm:inline font-mono text-xs text-slate-400 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{{ game.domain }}</span>
                 </div>
             </div>
         </a>
@@ -85,8 +85,14 @@ description: "Play free browser-based multiplayer games, cozy hangouts, word puz
     const visibleCountEl = document.getElementById('games-visible-count');
     const catalogCards = document.querySelectorAll('[data-catalog-card]');
 
-    const ACTIVE_CLASSES = ['bg-slate-900', 'text-white', 'border-slate-900', 'shadow-sm'];
-    const INACTIVE_CLASSES = ['bg-white/90', 'text-slate-700', 'border-slate-200/90', 'hover:border-slate-300', 'hover:text-slate-900'];
+    const ACTIVE_CLASSES = [
+        'bg-slate-900', 'text-white', 'border-slate-900', 'shadow-sm',
+        'dark:bg-slate-100', 'dark:text-slate-900', 'dark:border-slate-100'
+    ];
+    const INACTIVE_CLASSES = [
+        'bg-white/90', 'text-slate-700', 'border-slate-200/90', 'hover:border-slate-300', 'hover:text-slate-900',
+        'dark:bg-slate-900/80', 'dark:text-slate-300', 'dark:border-slate-700/80', 'dark:hover:border-slate-600', 'dark:hover:text-slate-100'
+    ];
 
     function applyFilter(filter) {
         filterButtons.forEach((btn) => {

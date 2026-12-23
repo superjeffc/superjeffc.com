@@ -1,0 +1,92 @@
+<script>
+(function () {
+	var STORAGE_KEY = 'superjeffc-theme';
+	var root = document.documentElement;
+	var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+	function readPreference() {
+		try {
+			var stored = window.localStorage.getItem(STORAGE_KEY);
+			if (stored === 'light' || stored === 'dark' || stored === 'system') {
+				return stored;
+			}
+		} catch (e) {}
+		return 'system';
+	}
+
+	function resolveTheme(pref) {
+		if (pref === 'dark' || pref === 'light') return pref;
+		return media && media.matches ? 'dark' : 'light';
+	}
+
+	function syncThemeColor(resolved) {
+		var meta = document.querySelector('meta[name="theme-color"]');
+		if (!meta) return;
+		var color = resolved === 'dark' ? meta.getAttribute('data-dark') : meta.getAttribute('data-light');
+		if (color) meta.setAttribute('content', color);
+	}
+
+	function syncControls(pref) {
+		var buttons = document.querySelectorAll('[data-theme-option]');
+		for (var i = 0; i < buttons.length; i++) {
+			var btn = buttons[i];
+			var active = btn.getAttribute('data-theme-option') === pref;
+			btn.setAttribute('aria-checked', active ? 'true' : 'false');
+			btn.setAttribute('tabindex', active ? '0' : '-1');
+		}
+	}
+
+	function apply(pref) {
+		var currentPref = pref || readPreference();
+		var resolved = resolveTheme(currentPref);
+		root.setAttribute('data-theme', resolved);
+		root.setAttribute('data-theme-preference', currentPref);
+		root.classList.toggle('dark', resolved === 'dark');
+		root.style.colorScheme = resolved;
+		syncThemeColor(resolved);
+		syncControls(currentPref);
+		return resolved;
+	}
+
+	function setPreference(pref) {
+		var normalized = (pref === 'light' || pref === 'dark') ? pref : 'system';
+		try {
+			if (normalized === 'system') {
+				window.localStorage.removeItem(STORAGE_KEY);
+			} else {
+				window.localStorage.setItem(STORAGE_KEY, normalized);
+			}
+		} catch (e) {}
+		return apply(normalized);
+	}
+
+	window.__superjeffcTheme = {
+		STORAGE_KEY: STORAGE_KEY,
+		getPreference: readPreference,
+		getResolved: function () { return resolveTheme(readPreference()); },
+		setPreference: setPreference,
+		apply: apply,
+		syncControls: function () { syncControls(readPreference()); }
+	};
+
+	apply();
+
+	if (media) {
+		var onMediaChange = function () {
+			if (readPreference() === 'system') apply('system');
+		};
+		if (typeof media.addEventListener === 'function') {
+			media.addEventListener('change', onMediaChange);
+		} else if (typeof media.addListener === 'function') {
+			media.addListener(onMediaChange);
+		}
+	}
+
+	window.addEventListener('storage', function (event) {
+		if (event.key === STORAGE_KEY || event.key === null) {
+			apply();
+		}
+	});
+})();
+</script>
+<noscript><style>.theme-toggle { display: none !important; }</style></noscript>

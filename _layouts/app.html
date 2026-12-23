@@ -42,12 +42,114 @@
 		<meta name="twitter:image" content="{{ social_image }}">
 
 		<!-- Favicons -->
-		<meta name="theme-color" content="#2563eb" />
+		<meta name="theme-color" content="#f9fafb" data-light="#f9fafb" data-dark="#0b1120" />
+		{% include theme-init.html %}
+		<script src="/assets/js/theme.js" defer></script>
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
+
+		<style>
+			:root {
+				color-scheme: light;
+			}
+			:root[data-theme="dark"] {
+				color-scheme: dark;
+			}
+			@media (prefers-color-scheme: dark) {
+				:root:not([data-theme="light"]) {
+					color-scheme: dark;
+				}
+			}
+			.theme-toggle--app {
+				position: fixed;
+				top: 1.25rem;
+				right: 1.25rem;
+				z-index: 20;
+				display: inline-flex;
+				align-items: center;
+				gap: 2px;
+				padding: 3px;
+				border-radius: 9999px;
+				background: rgba(255, 255, 255, 0.88);
+				border: 1px solid rgba(203, 213, 225, 0.85);
+				backdrop-filter: blur(8px);
+				-webkit-backdrop-filter: blur(8px);
+				box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+			}
+			.theme-toggle--app .theme-toggle-btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 30px;
+				height: 28px;
+				border: 0;
+				border-radius: 9999px;
+				background: transparent;
+				color: #6b7280;
+				padding: 0;
+				cursor: pointer;
+				transition: background-color 0.18s ease, color 0.18s ease;
+			}
+			.theme-toggle--app .theme-toggle-btn:hover {
+				color: #111827;
+			}
+			.theme-toggle--app .theme-toggle-btn svg {
+				width: 15px;
+				height: 15px;
+				display: block;
+			}
+			.theme-toggle--app .theme-toggle-btn:focus-visible {
+				outline: 2px solid #e14e4e;
+				outline-offset: 2px;
+			}
+			:root[data-theme-preference="system"] .theme-toggle--app .theme-toggle-btn[data-theme-option="system"],
+			:root[data-theme-preference="light"] .theme-toggle--app .theme-toggle-btn[data-theme-option="light"],
+			:root[data-theme-preference="dark"] .theme-toggle--app .theme-toggle-btn[data-theme-option="dark"],
+			.theme-toggle--app .theme-toggle-btn[aria-checked="true"] {
+				background: #1f2937;
+				color: #ffffff;
+			}
+			:root[data-theme="dark"] .theme-toggle--app {
+				background: rgba(15, 23, 42, 0.85);
+				border-color: rgba(51, 65, 85, 0.85);
+				box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+			}
+			:root[data-theme="dark"] .theme-toggle--app .theme-toggle-btn {
+				color: #94a3b8;
+			}
+			:root[data-theme="dark"] .theme-toggle--app .theme-toggle-btn:hover {
+				color: #f8fafc;
+			}
+			:root[data-theme="dark"][data-theme-preference="system"] .theme-toggle--app .theme-toggle-btn[data-theme-option="system"],
+			:root[data-theme="dark"][data-theme-preference="light"] .theme-toggle--app .theme-toggle-btn[data-theme-option="light"],
+			:root[data-theme="dark"][data-theme-preference="dark"] .theme-toggle--app .theme-toggle-btn[data-theme-option="dark"],
+			:root[data-theme="dark"] .theme-toggle--app .theme-toggle-btn[aria-checked="true"] {
+				background: #334155;
+				color: #f8fafc;
+			}
+			@media (prefers-color-scheme: dark) {
+				:root:not([data-theme="light"]) .theme-toggle--app {
+					background: rgba(15, 23, 42, 0.85);
+					border-color: rgba(51, 65, 85, 0.85);
+					box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+				}
+				:root:not([data-theme="light"]) .theme-toggle--app .theme-toggle-btn {
+					color: #94a3b8;
+				}
+				:root:not([data-theme="light"]) .theme-toggle--app .theme-toggle-btn:hover {
+					color: #f8fafc;
+				}
+				:root:not([data-theme="light"])[data-theme-preference="system"] .theme-toggle--app .theme-toggle-btn[data-theme-option="system"],
+				:root:not([data-theme="light"])[data-theme-preference="dark"] .theme-toggle--app .theme-toggle-btn[data-theme-option="dark"],
+				:root:not([data-theme="light"]) .theme-toggle--app .theme-toggle-btn[aria-checked="true"] {
+					background: #334155;
+					color: #f8fafc;
+				}
+			}
+		</style>
 
 		{% unless page.noindex %}
 		{% if page.play_store_url or page.application_category %}
@@ -79,6 +181,7 @@
 		{% endunless %}
 	</head>
 	<body>
+		{% include theme-toggle.html variant="app" %}
 		{{ content }}
 	</body>
 </html>
