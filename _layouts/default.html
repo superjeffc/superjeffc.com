@@ -48,7 +48,7 @@
 		{% include theme-init.html %}
 
 		<!-- Unified Tailwind Stylesheet -->
-		<link rel="stylesheet" type="text/css" href="/assets/css/style.min.css">
+		<link rel="stylesheet" type="text/css" href="/assets/css/style.min.css?v={{ site.time | date: '%s' }}">
 
 		<!-- Favicons -->
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -58,7 +58,7 @@
 		<link rel="manifest" href="/site.webmanifest" />
 
 		<!-- Site-wide Theme Controls -->
-		<script src="/assets/js/theme.js" defer></script>
+		<script src="/assets/js/theme.js?v={{ site.time | date: '%s' }}" defer></script>
 
 		<!-- Dynamic Turnstile & Scripts -->
 		{% if page.turnstile %}

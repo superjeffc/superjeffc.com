@@ -73,23 +73,24 @@ body.has-bg::before {
     height: 100vh;
     height: 100dvh;
     z-index: -1;
-    background: url("/assets/images/harpa_ceiling.webp") no-repeat center center;
+    background-color: #f8fafc;
+    background-image: url("/assets/images/harpa_ceiling.webp");
+    background-position: center center;
+    background-repeat: no-repeat;
     background-size: cover;
     transform: translateZ(0);
-    transition: opacity 0.25s ease, filter 0.25s ease;
 }
 
-:root[data-theme="dark"] body.has-bg::before {
-    filter: brightness(0.52) contrast(3.1) brightness(0.26);
-    opacity: 0.34;
-    mix-blend-mode: screen;
+:root[data-theme="dark"] body.has-bg::before,
+html.dark body.has-bg::before {
+    background-color: #0b1120;
+    background-image: url("/assets/images/harpa_ceiling_dark.webp");
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) body.has-bg::before {
-        filter: brightness(0.52) contrast(3.1) brightness(0.26);
-        opacity: 0.34;
-        mix-blend-mode: screen;
+        background-color: #0b1120;
+        background-image: url("/assets/images/harpa_ceiling_dark.webp");
     }
 }
 
