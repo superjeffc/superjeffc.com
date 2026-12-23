@@ -30,23 +30,27 @@ The platform functions as both a software portfolio and an application portal ro
 * **URL**: [https://toybox.superjeffc.com](https://toybox.superjeffc.com)
 * **Description**: A mobile-first turn-based engine-builder powered by Cloudflare Durable Objects where collectors draft pastel tokens, buy designer matte-vinyl art toys, and claim Showcase Shelves in solo, pass-and-play, or online matches.
 
-#### 5. Hot Pot
+#### 5. Too Much Coco
+* **URL**: [https://toomuchcoco.superjeffc.com](https://toomuchcoco.superjeffc.com)
+* **Description**: A mobile-first push-your-luck fruit salad bag-building board game powered by Cloudflare Durable Objects featuring live bust-probability odds, Daily Specials, solo bot practice, and 4-digit real-time multiplayer lobbies.
+
+#### 6. Hot Pot
 * **URL**: [https://hotpot.superjeffc.com](https://hotpot.superjeffc.com)
 * **Description**: A cozy, lofi multiplayer virtual hot pot hangout powered by Cloudflare Durable Objects where friends cook ingredients together in real time and chat.
 
-#### 6. Gale Isle
+#### 7. Gale Isle
 * **URL**: [https://gale.superjeffc.com](https://gale.superjeffc.com)
 * **Description**: A multiplayer 3D open-world floating island voxel sandbox built with Three.js and Cloudflare Durable Objects featuring climbing, gliding, building, and elemental abilities.
 
-#### 7. Big Bowl
+#### 8. Big Bowl
 * **URL**: [https://bigbowl.superjeffc.com](https://bigbowl.superjeffc.com)
 * **Description**: A digital multiplayer word party game tailored for group events, parties, and social gatherings.
 
-#### 8. Word Frog
+#### 9. Word Frog
 * **URL**: [https://wordfrog.superjeffc.com](https://wordfrog.superjeffc.com)
 * **Description**: An interactive browser-based word-guessing game designed to test and challenge user vocabulary with engaging gameplay mechanics.
 
-#### 9. Yut (Yut Nori)
+#### 10. Yut (Yut Nori)
 * **URL**: [https://yut.superjeffc.com](https://yut.superjeffc.com) / `/yut/`
 * **Description**: A modern digital adaptation of the traditional Korean board game Yut Nori, rendered for web browsers.
 

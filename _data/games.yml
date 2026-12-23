@@ -27,6 +27,21 @@
     - board-word
     - solo
 
+- id: too-much-coco
+  name: Too Much Coco
+  url: https://toomuchcoco.superjeffc.com
+  domain: toomuchcoco.superjeffc.com
+  image: /assets/images/games/too_much_coco_feature.jpg
+  alt: "Too Much Coco feature graphic — wooden salad bowl overflowing with fresh fruit beside a wooden slotted spoon, two sugar cubes, and coconut chunks spilling from a drawstring pouch"
+  description: "A push-your-luck fruit salad bag-building board game where you toss fruit, watch live bust odds, and dodge coconut overload — solo or online with 4-digit rooms."
+  cta: Play Too Much Coco
+  players: 1–6 players
+  mode: Push-Your-Luck
+  tags:
+    - multiplayer
+    - board-word
+    - solo
+
 - id: hot-pot
   name: Hot Pot
   url: https://hotpot.superjeffc.com
