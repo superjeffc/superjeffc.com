@@ -62,24 +62,17 @@
           "description": "A collection of authentic home-cooked recipes by Jeff Chan."
         },
         {
-          "@type": "WebApplication",
-          "name": "Cat Crew",
-          "url": "https://catcrew.superjeffc.com",
-          "description": "A 1-to-16-player couch co-op puzzle platformer where friends stack cats, battle bosses, and play from their phones.",
-          "applicationCategory": "GameApplication",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/OnlineOnly"
-          },
-          "operatingSystem": "Web"
+          "@type": "CollectionPage",
+          "name": "Games & Multiplayer",
+          "url": "https://superjeffc.com/games/",
+          "description": "Free browser-based multiplayer games, cozy hangouts, word puzzles, and board games built by Jeff Chan."
         },
+        {% for game in site.data.games %}
         {
           "@type": "WebApplication",
-          "name": "Hot Pot",
-          "url": "https://hotpot.superjeffc.com",
-          "description": "A cozy, lofi multiplayer virtual hot pot table to cook together and chat with friends in real time.",
+          "name": {{ game.name | jsonify }},
+          "url": {{ game.url | jsonify }},
+          "description": {{ game.schema_description | default: game.description | jsonify }},
           "applicationCategory": "GameApplication",
           "offers": {
             "@type": "Offer",
@@ -89,78 +82,7 @@
           },
           "operatingSystem": "Web"
         },
-        {
-          "@type": "WebApplication",
-          "name": "Word Frog",
-          "url": "https://wordfrog.superjeffc.com",
-          "description": "A daily interactive, browser-based word guessing game that challenges your vocabulary.",
-          "applicationCategory": "GameApplication",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/OnlineOnly"
-          },
-          "operatingSystem": "Web"
-        },
-        {
-          "@type": "WebApplication",
-          "name": "Big Bowl",
-          "url": "https://bigbowl.superjeffc.com",
-          "description": "An interactive, browser-based word party game for groups.",
-          "applicationCategory": "GameApplication",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/OnlineOnly"
-          },
-          "operatingSystem": "Web"
-        },
-        {
-          "@type": "WebApplication",
-          "name": "Yut",
-          "url": "https://yut.superjeffc.com",
-          "description": "A digital version of the traditional Korean board game Yut Nori.",
-          "applicationCategory": "GameApplication",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/OnlineOnly"
-          },
-          "operatingSystem": "Web"
-        },
-        {
-          "@type": "WebApplication",
-          "name": "Toy Box",
-          "url": "https://toybox.superjeffc.com",
-          "description": "A turn-based engine-builder where you draft pastel tokens, collect designer vinyl art toys, and play solo, pass-and-play, or online.",
-          "applicationCategory": "GameApplication",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/OnlineOnly"
-          },
-          "operatingSystem": "Web"
-        },
-        {% comment %}
-        {
-          "@type": "WebApplication",
-          "name": "Gale Isle",
-          "url": "https://gale.superjeffc.com",
-          "description": "A multiplayer 3D open-world floating island sandbox with climbing, gliding, building, and elemental powers.",
-          "applicationCategory": "GameApplication",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/OnlineOnly"
-          },
-          "operatingSystem": "Web"
-        },
-        {% endcomment %}
+        {% endfor %}
         {
           "@type": "WebApplication",
           "name": "PDF Tools",
@@ -190,6 +112,42 @@
           "operatingSystem": "Web"
         }
       ]
+    }
+    {% elsif page.url == '/games/' or page.url == '/games/index.html' %}
+    ,{
+      "@type": "CollectionPage",
+      "@id": "https://superjeffc.com/games/#webpage",
+      "url": "https://superjeffc.com/games/",
+      "name": "Games & Multiplayer | Jeff Chan",
+      "description": "Free browser-based multiplayer games, cozy hangouts, word puzzles, and board games built by Jeff Chan.",
+      "author": { "@id": "https://superjeffc.com/#person" },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": {{ site.data.games.size }},
+        "itemListElement": [
+          {% for game in site.data.games %}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "item": {
+              "@type": "WebApplication",
+              "name": {{ game.name | jsonify }},
+              "url": {{ game.url | jsonify }},
+              "image": {{ game.image | prepend: 'https://superjeffc.com' | jsonify }},
+              "description": {{ game.schema_description | default: game.description | jsonify }},
+              "applicationCategory": "GameApplication",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/OnlineOnly"
+              },
+              "operatingSystem": "Web"
+            }
+          }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      }
     }
     {% elsif page.layout == 'contact' or page.url contains 'contact' %}
     ,{

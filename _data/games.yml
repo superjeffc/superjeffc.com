@@ -1,0 +1,113 @@
+- id: cat-crew
+  name: Cat Crew
+  url: https://catcrew.superjeffc.com
+  domain: catcrew.superjeffc.com
+  image: /assets/images/cat_crew_splash.jpg
+  alt: "Cat Crew — stacked pastel cats reaching for a golden key"
+  description: "A 1-to-16-player couch co-op puzzle platformer where friends stack cats, battle bosses, and play from their phones."
+  cta: Play Cat Crew
+  players: 1–16 players
+  mode: Couch Co-op
+  highlight: Phone controllers
+  flagship: true
+  featured_home: true
+  tags:
+    - multiplayer
+    - solo
+
+- id: toy-box
+  name: Toy Box
+  url: https://toybox.superjeffc.com
+  domain: toybox.superjeffc.com
+  image: /assets/images/toybox_splash.jpg
+  alt: "Toy Box — pastel vinyl art toys arranged on a wooden shelf with tokens"
+  description: "A turn-based engine-builder where you draft pastel tokens, collect designer vinyl art toys, and play solo, pass-and-play, or online."
+  cta: Play Toy Box
+  players: Solo / Online
+  mode: Engine-Builder
+  flagship: false
+  featured_home: true
+  tags:
+    - multiplayer
+    - board-word
+    - solo
+
+- id: hot-pot
+  name: Hot Pot
+  url: https://hotpot.superjeffc.com
+  domain: hotpot.superjeffc.com
+  image: /assets/images/hot_pot_splash.jpg
+  alt: "Hot Pot — steaming divided hot pot table surrounded by fresh ingredients"
+  description: "A cozy, lofi multiplayer virtual hot pot table to cook together and chat with friends in real time."
+  cta: Pull Up a Chair
+  players: Multiplayer
+  mode: Cozy Hangout
+  flagship: false
+  featured_home: true
+  tags:
+    - multiplayer
+
+- id: gale-isle
+  name: Gale Isle
+  url: https://gale.superjeffc.com
+  domain: gale.superjeffc.com
+  image: /assets/images/gale_isle_splash.jpg
+  alt: "Gale Isle — floating voxel islands in golden clouds with a glider"
+  description: "A multiplayer 3D open-world floating island sandbox with climbing, gliding, building, and elemental powers."
+  cta: Explore Gale Isle
+  players: Multiplayer
+  mode: 3D Sandbox
+  flagship: false
+  featured_home: false
+  tags:
+    - multiplayer
+
+- id: word-frog
+  name: Word Frog
+  url: https://wordfrog.superjeffc.com
+  domain: wordfrog.superjeffc.com
+  image: /assets/images/word_frog_splash.jpg
+  alt: "Word Frog — smiling green frog beside wooden letter blocks"
+  description: "A word guessing game that challenges your vocabulary."
+  schema_description: "A daily interactive, browser-based word guessing game that challenges your vocabulary."
+  cta: Play Word Frog
+  players: Solo
+  mode: Word Puzzle
+  flagship: false
+  featured_home: false
+  tags:
+    - board-word
+    - solo
+
+- id: big-bowl
+  name: Big Bowl
+  url: https://bigbowl.superjeffc.com
+  domain: bigbowl.superjeffc.com
+  image: /assets/images/big_bowl_splash.jpg
+  alt: "Big Bowl — glass party bowl filled with colorful folded word slips"
+  description: "An interactive word party game for groups."
+  schema_description: "An interactive, browser-based word party game for groups."
+  cta: Play Big Bowl
+  players: Groups
+  mode: Word Party
+  flagship: false
+  featured_home: false
+  tags:
+    - multiplayer
+    - board-word
+
+- id: yut
+  name: Yut
+  url: https://yut.superjeffc.com
+  domain: yut.superjeffc.com
+  image: /assets/images/yut_splash.jpg
+  alt: "Yut — traditional Korean wooden Yut sticks on a woven game board"
+  description: "A digital version of the traditional Korean board game."
+  schema_description: "A digital version of the traditional Korean board game Yut Nori."
+  cta: Play Yut
+  players: Board Game
+  mode: Classic
+  flagship: false
+  featured_home: false
+  tags:
+    - board-word

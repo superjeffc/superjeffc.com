@@ -74,6 +74,7 @@ The platform functions as both a software portfolio and an application portal ro
 ```
 .
 ├── _config.yml               # Jekyll configuration and collection definitions
+├── _data/                    # Structured YAML data (games catalog)
 ├── _headers                  # Security and caching headers configuration
 ├── _includes/                # Reusable HTML snippets (navigation, schema)
 ├── _layouts/                 # Jekyll page templates (default, blog, app)
@@ -81,6 +82,7 @@ The platform functions as both a software portfolio and an application portal ro
 ├── assets/                   # Static assets (images, compiled CSS, icons)
 ├── blog/                     # Blog landing section
 ├── contact.html              # Contact information page
+├── games/                    # Dedicated Games & Multiplayer landing page
 ├── index.html                # Main landing page featuring project showcase
 ├── package.json              # Node.js dependencies (Tailwind CSS v4)
 ├── src/                      # Source CSS files (Tailwind directives)
