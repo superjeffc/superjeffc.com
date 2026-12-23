@@ -1,12 +1,8 @@
 ---
 layout: default
 title: Games & Multiplayer | Jeff Chan
-description: "Play free browser-based multiplayer games, cozy hangouts, word puzzles, and board games built by Jeff Chan — featuring Cat Crew, Toy Box, Hot Pot, Gale Isle, and more."
-image: https://superjeffc.com/assets/images/cat_crew_splash.jpg
+description: "Play free browser-based multiplayer games, cozy hangouts, word puzzles, and board games built by Jeff Chan — featuring Cat Crew, Toy Box, Hot Pot, Gale Isle, Big Bowl, Word Frog, and Yut."
 ---
-
-{% assign flagship_game = site.data.games | where: "flagship", true | first %}
-{% assign catalog_games = site.data.games | where: "flagship", false %}
 
 <div class="flex flex-col items-start gap-4">
     <a href="/" id="back-to-home" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">
@@ -20,84 +16,38 @@ image: https://superjeffc.com/assets/images/cat_crew_splash.jpg
         Browser-based multiplayer games, cozy hangouts, and tabletop puzzles built to jump right into with friends — no downloads or accounts required.
     </p>
 
-    <div class="flex flex-wrap items-center gap-2 pt-2" role="group" aria-label="Filter games by play style" id="games-filter-bar">
-        <button type="button" data-filter="all" aria-pressed="true" id="filter-all" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-slate-900 text-white border-slate-900 shadow-sm">
-            All <span class="ml-1 opacity-75">{{ site.data.games.size }}</span>
-        </button>
-        <button type="button" data-filter="multiplayer" aria-pressed="false" id="filter-multiplayer" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-white/90 text-slate-700 border-slate-200/90 hover:border-slate-300 hover:text-slate-900">
-            Multiplayer
-        </button>
-        <button type="button" data-filter="board-word" aria-pressed="false" id="filter-board-word" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-white/90 text-slate-700 border-slate-200/90 hover:border-slate-300 hover:text-slate-900">
-            Board &amp; Word
-        </button>
-        <button type="button" data-filter="solo" aria-pressed="false" id="filter-solo" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-white/90 text-slate-700 border-slate-200/90 hover:border-slate-300 hover:text-slate-900">
-            Solo-Friendly
-        </button>
+    <div class="flex flex-wrap items-center justify-between gap-4 w-full pt-2">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter games by play style" id="games-filter-bar">
+            <button type="button" data-filter="all" aria-pressed="true" id="filter-all" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-slate-900 text-white border-slate-900 shadow-sm">
+                All <span class="ml-1 opacity-75">{{ site.data.games.size }}</span>
+            </button>
+            <button type="button" data-filter="multiplayer" aria-pressed="false" id="filter-multiplayer" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-white/90 text-slate-700 border-slate-200/90 hover:border-slate-300 hover:text-slate-900">
+                Multiplayer
+            </button>
+            <button type="button" data-filter="board-word" aria-pressed="false" id="filter-board-word" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-white/90 text-slate-700 border-slate-200/90 hover:border-slate-300 hover:text-slate-900">
+                Board &amp; Word
+            </button>
+            <button type="button" data-filter="solo" aria-pressed="false" id="filter-solo" class="game-filter-btn cursor-pointer px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 bg-white/90 text-slate-700 border-slate-200/90 hover:border-slate-300 hover:text-slate-900">
+                Solo-Friendly
+            </button>
+        </div>
+
+        <span id="games-visible-count" class="text-sm font-medium text-slate-500">{{ site.data.games.size }} games</span>
     </div>
 </div>
 
-{% if flagship_game %}
-<section class="mt-10" aria-labelledby="flagship-game-heading" data-game-item data-tags="{{ flagship_game.tags | join: ' ' }}" id="flagship-game-section">
-    <div class="flex items-center justify-between gap-4 mb-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Flagship Game</span>
-        <span class="font-mono text-xs text-slate-500 hidden sm:inline">{{ flagship_game.domain }}</span>
-    </div>
-
-    <a href="{{ flagship_game.url }}" target="_blank" rel="noopener noreferrer" id="game-card-{{ flagship_game.id }}" class="group grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 backdrop-blur-sm shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
-        <div class="lg:col-span-7 relative aspect-[3/2] lg:aspect-auto lg:min-h-[340px] overflow-hidden bg-slate-100">
-            <img
-                src="{{ flagship_game.image }}"
-                alt="{{ flagship_game.alt }}"
-                class="w-full h-full object-cover transform group-hover:scale-[1.04] transition-transform duration-500"
-                loading="eager"
-            >
-        </div>
-
-        <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <div class="flex flex-col gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200/70 px-2.5 py-1 rounded-full">{{ flagship_game.players }}</span>
-                    <span class="text-xs font-medium text-slate-600 bg-slate-100/90 border border-slate-200/70 px-2.5 py-1 rounded-full">{{ flagship_game.mode }}</span>
-                    {% if flagship_game.highlight %}
-                    <span class="text-xs font-medium text-slate-600 bg-slate-100/90 border border-slate-200/70 px-2.5 py-1 rounded-full">{{ flagship_game.highlight }}</span>
-                    {% endif %}
-                </div>
-
-                <h2 id="flagship-game-heading" class="text-3xl font-extrabold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors mt-1">
-                    {{ flagship_game.name }}
-                </h2>
-
-                <p class="text-slate-600 text-base leading-relaxed">
-                    {{ flagship_game.description }}
-                </p>
-            </div>
-
-            <div class="flex items-center justify-between gap-4 pt-2 border-t border-slate-100">
-                <span class="inline-flex items-center gap-2 px-5 py-3 bg-slate-900 group-hover:bg-blue-600 text-white rounded-xl font-bold text-base transition-colors duration-200 shadow-sm">
-                    {{ flagship_game.cta }}
-                    <span aria-hidden="true" class="inline-block transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
-                </span>
-            </div>
-        </div>
-    </a>
-</section>
-{% endif %}
-
-<section class="mt-12 flex flex-col gap-6" aria-labelledby="more-games-heading" id="catalog-games-section">
-    <div class="flex items-baseline justify-between gap-4">
-        <h2 id="more-games-heading" class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">More Games</h2>
-        <span id="games-visible-count" class="text-sm font-medium text-slate-500">{{ catalog_games.size }} games</span>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="games-catalog-grid">
-        {% for game in catalog_games %}
-        <a href="{{ game.url }}" target="_blank" rel="noopener noreferrer" id="game-card-{{ game.id }}" data-game-item data-catalog-card data-tags="{{ game.tags | join: ' ' }}" class="group flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 backdrop-blur-sm shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <div class="aspect-[3/2] w-full overflow-hidden bg-slate-100 border-b border-slate-200/70">
+<section class="mt-8" aria-label="All games" id="catalog-games-section">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="games-catalog-grid">
+        {% for game in site.data.games %}
+        <a href="{{ game.url }}" target="_blank" rel="noopener noreferrer" id="game-card-{{ game.id }}" data-catalog-card data-tags="{{ game.tags | join: ' ' }}" class="group flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 backdrop-blur-sm shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="aspect-[1200/630] w-full overflow-hidden bg-slate-100 border-b border-slate-200/70">
                 <img
                     src="{{ game.image }}"
                     alt="{{ game.alt }}"
-                    class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
+                    width="1200"
+                    height="630"
+                    class="w-full h-full object-cover transform group-hover:scale-[1.03] transition-transform duration-500"
+                    loading="{% if forloop.index <= 2 %}eager{% else %}lazy{% endif %}"
                 >
             </div>
 
@@ -108,9 +58,9 @@ image: https://superjeffc.com/assets/images/cat_crew_splash.jpg
                         <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200/60 px-2.5 py-0.5 rounded-full">{{ game.mode }}</span>
                     </div>
 
-                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                    <h2 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                         {{ game.name }}
-                    </h3>
+                    </h2>
 
                     <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                         {{ game.description }}
@@ -121,6 +71,7 @@ image: https://superjeffc.com/assets/images/cat_crew_splash.jpg
                     <span class="text-blue-600 font-bold group-hover:text-blue-700 flex items-center gap-1 text-base">
                         {{ game.cta }} <span aria-hidden="true" class="inline-block transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
                     </span>
+                    <span class="hidden sm:inline font-mono text-xs text-slate-400 group-hover:text-blue-600 transition-colors">{{ game.domain }}</span>
                 </div>
             </div>
         </a>
@@ -131,9 +82,6 @@ image: https://superjeffc.com/assets/images/cat_crew_splash.jpg
 <script>
 (function () {
     const filterButtons = document.querySelectorAll('.game-filter-btn');
-    const flagshipSection = document.getElementById('flagship-game-section');
-    const catalogSection = document.getElementById('catalog-games-section');
-    const catalogHeading = document.getElementById('more-games-heading');
     const visibleCountEl = document.getElementById('games-visible-count');
     const catalogCards = document.querySelectorAll('[data-catalog-card]');
 
@@ -148,32 +96,16 @@ image: https://superjeffc.com/assets/images/cat_crew_splash.jpg
             INACTIVE_CLASSES.forEach((cls) => btn.classList.toggle(cls, !isActive));
         });
 
-        let flagshipVisible = false;
-        if (flagshipSection) {
-            const tags = (flagshipSection.dataset.tags || '').split(' ');
-            flagshipVisible = filter === 'all' || tags.includes(filter);
-            flagshipSection.classList.toggle('hidden', !flagshipVisible);
-        }
-
-        let visibleCatalogCount = 0;
+        let visibleCount = 0;
         catalogCards.forEach((card) => {
             const tags = (card.dataset.tags || '').split(' ');
             const show = filter === 'all' || tags.includes(filter);
             card.classList.toggle('hidden', !show);
-            if (show) visibleCatalogCount++;
+            if (show) visibleCount++;
         });
 
-        if (catalogSection) {
-            catalogSection.classList.toggle('mt-12', flagshipVisible);
-            catalogSection.classList.toggle('mt-10', !flagshipVisible);
-        }
-
-        if (catalogHeading) {
-            catalogHeading.textContent = flagshipVisible ? 'More Games' : 'Matching Games';
-        }
-
         if (visibleCountEl) {
-            visibleCountEl.textContent = visibleCatalogCount + (visibleCatalogCount === 1 ? ' game' : ' games');
+            visibleCountEl.textContent = visibleCount + (visibleCount === 1 ? ' game' : ' games');
         }
     }
 

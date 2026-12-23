@@ -47,12 +47,12 @@ description: "Jeff Chan is a Lead Software Engineer and NYC Photographer buildin
 
 <hr class="my-12 border-0 h-px bg-slate-200">
 
-<section class="flex flex-col gap-6" aria-labelledby="apps-creative-heading">
-    <h2 id="apps-creative-heading" class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Apps &amp; Creative</h2>
+<section class="flex flex-col gap-6" aria-labelledby="creative-heading">
+    <h2 id="creative-heading" class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Creative</h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-        <a href="https://photography.superjeffc.com" target="_blank" class="group relative flex flex-col justify-between h-full min-h-[220px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white/92 backdrop-blur-sm shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 p-6">
+        <a href="https://photography.superjeffc.com" target="_blank" rel="noopener noreferrer" class="group relative flex flex-col justify-between h-full min-h-[210px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white/92 backdrop-blur-sm shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 p-6">
             <img src="/assets/images/photography_splash.jpg" alt="Photography" class="absolute inset-0 w-full h-full object-cover z-0 opacity-[0.06] group-hover:opacity-[0.12] transition-opacity duration-500" loading="lazy">
             <div class="relative z-10 flex flex-col justify-between h-full flex-grow">
                 <div>
@@ -60,96 +60,79 @@ description: "Jeff Chan is a Lead Software Engineer and NYC Photographer buildin
                     <p class="text-slate-600 text-base leading-relaxed">NYC portrait and lifestyle photography showcase with an interactive session booking platform.</p>
                 </div>
                 <div class="text-blue-600 font-bold group-hover:text-blue-700 flex items-center gap-1 mt-6 self-start text-base">
-                    Explore Photography <span class="inline-block transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
+                    Explore Photography <span aria-hidden="true" class="inline-block transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
                 </div>
             </div>
         </a>
 
-        <a href="https://finance.superjeffc.com" target="_blank" class="group relative flex flex-col justify-between h-full min-h-[220px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white/92 backdrop-blur-sm shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 p-6">
-            <img src="/assets/images/finlab_splash.jpg" alt="FinLab" class="absolute inset-0 w-full h-full object-cover z-0 opacity-[0.06] group-hover:opacity-[0.12] transition-opacity duration-500" loading="lazy">
-            <div class="relative z-10 flex flex-col justify-between h-full flex-grow">
-                <div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">FinLab</h3>
-                    <p class="text-slate-600 text-base leading-relaxed">A privacy-focused personal finance and retirement planner for your savings, taxes, and goals.</p>
-                </div>
-                <div class="text-blue-600 font-bold group-hover:text-blue-700 flex items-center gap-1 mt-6 self-start text-base">
-                    Start Planning <span class="inline-block transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="https://recipes.superjeffc.com" target="_blank" class="group relative flex flex-col justify-between h-full min-h-[220px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white/92 backdrop-blur-sm shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 p-6">
+        <a href="https://recipes.superjeffc.com" target="_blank" rel="noopener noreferrer" class="group relative flex flex-col justify-between h-full min-h-[210px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white/92 backdrop-blur-sm shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 p-6">
             <img src="/assets/images/recipes_splash.jpg" alt="Recipes" class="absolute inset-0 w-full h-full object-cover z-0 opacity-[0.06] group-hover:opacity-[0.12] transition-opacity duration-500" loading="lazy">
             <div class="relative z-10 flex flex-col justify-between h-full flex-grow">
                 <div>
                     <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">Recipes</h3>
-                    <p class="text-slate-600 text-base leading-relaxed">A collection of my favorite dishes.</p>
+                    <p class="text-slate-600 text-base leading-relaxed">A collection of my favorite home-cooked dishes and kitchen notes.</p>
                 </div>
                 <div class="text-blue-600 font-bold group-hover:text-blue-700 flex items-center gap-1 mt-6 self-start text-base">
-                    Cook with me <span class="inline-block transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
+                    Cook with me <span aria-hidden="true" class="inline-block transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
                 </div>
             </div>
         </a>
     </div>
 </section>
 
-{% assign featured_games = site.data.games | where: "featured_home", true %}
-{% assign other_games = site.data.games | where: "featured_home", false %}
-<section class="mt-12 flex flex-col gap-6" aria-labelledby="games-multiplayer-heading">
-    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-        <h2 id="games-multiplayer-heading" class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Games &amp; Multiplayer</h2>
-        <a href="/games/" id="view-all-games-link" class="group inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-blue-600 hover:text-blue-700 transition-colors">
-            View all {{ site.data.games.size }} games <span aria-hidden="true" class="inline-block transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
-        </a>
-    </div>
+<section class="mt-12 flex flex-col gap-5" aria-labelledby="games-multiplayer-heading">
+    <h2 id="games-multiplayer-heading" class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Games &amp; Multiplayer</h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {% for game in featured_games %}
-        <a href="{{ game.url }}" target="_blank" rel="noopener noreferrer" id="home-game-{{ game.id }}" class="group relative flex flex-col justify-between h-full min-h-[220px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white/92 backdrop-blur-sm shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 p-6">
-            <img src="{{ game.image }}" alt="{{ game.alt }}" class="absolute inset-0 w-full h-full object-cover z-0 opacity-[0.06] group-hover:opacity-[0.12] transition-opacity duration-500" loading="lazy">
-            <div class="relative z-10 flex flex-col justify-between h-full flex-grow">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{{ game.name }}</h3>
-                        {% if game.flagship %}
-                        <span class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200/70 px-2.5 py-0.5 rounded-full">Flagship</span>
-                        {% endif %}
-                    </div>
-                    <p class="text-slate-600 text-base leading-relaxed">{{ game.description }}</p>
-                </div>
-                <div class="text-blue-600 font-bold group-hover:text-blue-700 flex items-center gap-1 mt-6 self-start text-base">
-                    {{ game.cta }} <span aria-hidden="true" class="inline-block transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
-                </div>
+    <a href="/games/" id="games-hub-card" class="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-6 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/92 backdrop-blur-sm shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 p-6">
+        <div class="flex flex-col gap-2 min-w-0">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Games Hub</h3>
+                <span class="text-xs font-medium text-slate-600 bg-slate-100/90 border border-slate-200/70 px-2.5 py-0.5 rounded-full">{{ site.data.games.size }} browser games</span>
             </div>
-        </a>
-        {% endfor %}
-    </div>
-
-    <a href="/games/" id="explore-more-games-bar" class="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-white/85 backdrop-blur-sm px-5 py-4 shadow-sm hover:bg-white hover:shadow-md hover:border-slate-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
-        <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                <span class="font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Explore all {{ site.data.games.size }} games</span>
-                <span class="text-xs font-medium text-slate-500 bg-slate-100/90 border border-slate-200/70 px-2 py-0.5 rounded-full">Games Hub</span>
-            </div>
-            <p class="text-sm text-slate-600 leading-snug mt-0.5">
-                Also playable: {% for game in other_games %}{{ game.name }}{% unless forloop.last %} &middot; {% endunless %}{% endfor %}
+            <p class="text-slate-600 text-base leading-relaxed max-w-2xl">
+                Free browser-based multiplayer games, cozy hangouts, and tabletop puzzles built for playing together — no downloads or accounts required.
+            </p>
+            <p class="text-sm text-slate-500 leading-relaxed">
+                {% for game in site.data.games %}{{ game.name }}{% unless forloop.last %} &middot; {% endunless %}{% endfor %}
             </p>
         </div>
-        <div class="shrink-0 flex items-center gap-1.5 text-sm font-bold text-blue-600 group-hover:text-blue-700 transition-colors">
+
+        <div class="shrink-0 text-blue-600 font-bold group-hover:text-blue-700 flex items-center gap-1.5 text-base">
             <span>Browse Games</span>
             <span aria-hidden="true" class="inline-block transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
         </div>
     </a>
 </section>
 
-<section class="mt-12 flex flex-col gap-3" aria-labelledby="self-hosted-tools-heading">
+<section class="mt-12 flex flex-col gap-4" aria-labelledby="tools-heading">
     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-        <h2 id="self-hosted-tools-heading" class="text-lg font-bold text-slate-900 tracking-tight">Self-hosted tools</h2>
-        <p class="text-sm text-slate-500">Open-source, browser-based utilities I host here for everyday use.</p>
+        <h2 id="tools-heading" class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Tools</h2>
+        <p class="text-sm text-slate-500">Privacy-first, browser-based tools I build and host for everyday use.</p>
     </div>
 
     <div class="rounded-2xl border border-slate-200/80 bg-white/85 backdrop-blur-sm shadow-sm divide-y divide-slate-200/70 overflow-hidden">
-        <a href="https://pdf.superjeffc.com" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-4 px-5 py-4 hover:bg-white transition-colors duration-200 focus:outline-none focus:bg-white focus:ring-2 focus:ring-inset focus:ring-blue-500">
+        <a href="https://finance.superjeffc.com" target="_blank" rel="noopener noreferrer" id="tool-finlab" class="group flex items-center justify-between gap-4 px-5 py-4 hover:bg-white transition-colors duration-200 focus:outline-none focus:bg-white focus:ring-2 focus:ring-inset focus:ring-blue-500">
+            <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                <div class="shrink-0 w-10 h-10 rounded-xl bg-blue-50/90 text-blue-600 group-hover:bg-blue-100/80 group-hover:text-blue-700 flex items-center justify-center transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="w-5 h-5" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <span class="font-bold text-slate-900 group-hover:text-blue-600 transition-colors duration-200">FinLab</span>
+                        <span class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200/70 px-2 py-0.5 rounded-full">Built by me</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-snug mt-0.5">Personal finance and retirement planner for modeling savings, taxes, and goals locally.</p>
+                </div>
+            </div>
+            <div class="shrink-0 flex items-center gap-2 text-sm font-semibold text-slate-500 group-hover:text-blue-600 transition-colors duration-200">
+                <span class="hidden md:inline font-mono text-xs font-medium text-slate-400 group-hover:text-blue-600 transition-colors duration-200">finance.superjeffc.com</span>
+                <span aria-hidden="true" class="inline-block transform group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
+            </div>
+        </a>
+
+        <a href="https://pdf.superjeffc.com" target="_blank" rel="noopener noreferrer" id="tool-pdf" class="group flex items-center justify-between gap-4 px-5 py-4 hover:bg-white transition-colors duration-200 focus:outline-none focus:bg-white focus:ring-2 focus:ring-inset focus:ring-blue-500">
             <div class="flex items-start sm:items-center gap-3.5 min-w-0">
                 <div class="shrink-0 w-10 h-10 rounded-xl bg-slate-100/90 text-slate-600 group-hover:bg-blue-50 group-hover:text-blue-600 flex items-center justify-center transition-colors duration-200">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="w-5 h-5" aria-hidden="true">
@@ -159,7 +142,7 @@ description: "Jeff Chan is a Lead Software Engineer and NYC Photographer buildin
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                         <span class="font-bold text-slate-900 group-hover:text-blue-600 transition-colors duration-200">PDF Tools</span>
-                        <span class="text-xs font-medium text-slate-500 bg-slate-100/90 border border-slate-200/70 px-2 py-0.5 rounded-full">BentoPDF</span>
+                        <span class="text-xs font-medium text-slate-500 bg-slate-100/90 border border-slate-200/70 px-2 py-0.5 rounded-full">Self-hosted &middot; BentoPDF</span>
                     </div>
                     <p class="text-sm text-slate-600 leading-snug mt-0.5">Merge, split, compress, and convert PDFs locally in your browser.</p>
                 </div>
@@ -170,7 +153,7 @@ description: "Jeff Chan is a Lead Software Engineer and NYC Photographer buildin
             </div>
         </a>
 
-        <a href="https://draw.superjeffc.com" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-4 px-5 py-4 hover:bg-white transition-colors duration-200 focus:outline-none focus:bg-white focus:ring-2 focus:ring-inset focus:ring-blue-500">
+        <a href="https://draw.superjeffc.com" target="_blank" rel="noopener noreferrer" id="tool-draw" class="group flex items-center justify-between gap-4 px-5 py-4 hover:bg-white transition-colors duration-200 focus:outline-none focus:bg-white focus:ring-2 focus:ring-inset focus:ring-blue-500">
             <div class="flex items-start sm:items-center gap-3.5 min-w-0">
                 <div class="shrink-0 w-10 h-10 rounded-xl bg-slate-100/90 text-slate-600 group-hover:bg-blue-50 group-hover:text-blue-600 flex items-center justify-center transition-colors duration-200">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="w-5 h-5" aria-hidden="true">
@@ -180,7 +163,7 @@ description: "Jeff Chan is a Lead Software Engineer and NYC Photographer buildin
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                         <span class="font-bold text-slate-900 group-hover:text-blue-600 transition-colors duration-200">Draw</span>
-                        <span class="text-xs font-medium text-slate-500 bg-slate-100/90 border border-slate-200/70 px-2 py-0.5 rounded-full">Excalidraw</span>
+                        <span class="text-xs font-medium text-slate-500 bg-slate-100/90 border border-slate-200/70 px-2 py-0.5 rounded-full">Self-hosted &middot; Excalidraw</span>
                     </div>
                     <p class="text-sm text-slate-600 leading-snug mt-0.5">Fast whiteboard and diagramming canvas with local multi-board storage.</p>
                 </div>
