@@ -4,48 +4,37 @@ title: "Skipping the Dressing at NAYA"
 date: 2026-12-24
 category: dining out
 description: "Being intentional with seasoning doesn't only happen at home. Here's what happened when I skipped the dressing on a chicken shawarma bowl at NAYA."
-excerpt: "Being intentional with flavor doesn't only happen in your own kitchen. At NAYA, I built a custom chicken shawarma and quinoa bowl—and said no when asked if I wanted dressing."
+excerpt: "So far, my experiments have all been in my own kitchen. At NAYA, I built a custom chicken shawarma and quinoa bowl and skipped the dressing to see if it could stand on its own."
 cta_title: "Have a go-to order without sauce?"
 cta_body: "Tried skipping the dressing on a salad or grain bowl lately? I'd love to hear what you ordered and how it tasted."
 ---
 
-So far on this blog, my experiments have happened in my own kitchen—steaming salmon with just salt, or seeing if a plain steamed egg can stand on its own. That's easy to control when you're the one cooking. Eating out is a different story.
+So far, my experiments have all been in my own kitchen. It's easy to control the seasoning when I'm the one cooking, but what about when I go out to eat? Whenever I order a salad or grain bowl, it always feels like dressing is just part of the deal. Do I actually need it? Can a bowl from a restaurant still taste good without any dressing?
 
-When you order a build-your-own bowl, there's almost always an unspoken assumption that the meal isn't finished until it's topped with sauce or dressing. At the end of the line, the question comes automatically: *"What dressing would you like?"*
+### The Experiment
 
-Recently, I stopped at NAYA and decided to bring that same *taste first* mindset to ordering lunch.
+Recently, I went to NAYA and built a custom bowl: romaine lettuce, quinoa, tomato, cucumber, chicken shawarma, and hummus with pita bread.
 
-### The Order
+At the end of the line, she asked if I wanted any dressing, and I said no.
 
-I built a custom bowl with:
-
-* **Base:** Romaine lettuce and quinoa
-* **Protein:** Chicken shawarma
-* **Toppings:** Tomato, cucumber, and hummus
-* **Side:** Pita bread
-
-When the person behind the counter asked if I wanted any dressing, I simply said no.
-
-### Why Skip It?
-
-When you pause and look at what's already in a bowl like this, it's far from a blank canvas. Both the chicken shawarma and the quinoa are already well seasoned with spices, salt, and oil. Between that, the hummus, and fresh tomatoes and cucumbers, there's already plenty going on before a single drop of dressing touches the bowl.
-
-Most of the time, adding dressing is just autopilot—piling extra salt, oil, and sauce onto ingredients that were already cooked and seasoned to stand on their own.
+Both the chicken shawarma and the quinoa were already seasoned well with spices, salt, and oil. With all of that already in the bowl—plus the hummus, tomatoes, and cucumbers—I wanted to see if it could stand on its own without adding extra dressing on top.
 
 ### The Verdict
 
+Without any dressing, the bowl wasn't dry or bland at all. Everything in it already had enough flavor to carry the meal.
+
 #### The Profile
 
-Savory, well spiced, and balanced. The chicken shawarma and quinoa carried the bowl with plenty of flavor from the spices, salt, and oil they were cooked with—while the romaine, cucumber, and tomato kept every bite fresh and crisp, and the hummus tied it together alongside the pita.
+Savory and well-spiced from the chicken shawarma and seasoned quinoa, balanced out by the fresh crunch of the romaine, cucumber, and tomato, and the creaminess of the hummus.
 
 #### The Discovery
 
-The saltiness and seasoning from the chicken shawarma and quinoa were already more than enough. I didn't miss the dressing at all—and without an extra sauce coating everything, I could actually taste each part of the bowl.
+The saltiness from the chicken and quinoa is already enough. Most of the time, adding dressing just covers up ingredients that are already seasoned well.
 
-#### Would I order it again?
+#### Would I eat it again?
 
-Definitely. Skipping the dressing didn't feel like a sacrifice—it felt like letting the ingredients that were already well seasoned do their job.
+Definitely! It's an easy way to be more intentional even when I'm not the one cooking.
 
 ### The Challenge
 
-The next time you order a build-your-own salad or grain bowl—especially one with seasoned protein or grains—just try it without the dressing. Even if you grab a cup on the side just in case, take a few bites first and see if the bowl already has everything it needs.
+The next time you order a custom bowl, try skipping the dressing. Does the dish already have enough flavor on its own?
