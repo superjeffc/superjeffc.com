@@ -51,7 +51,7 @@ The platform functions as both a software portfolio and an application portal ro
 * **Description**: An interactive browser-based word-guessing game designed to test and challenge user vocabulary with engaging gameplay mechanics.
 
 #### 10. Yut (Yut Nori)
-* **URL**: [https://yut.superjeffc.com](https://yut.superjeffc.com) / `/yut/`
+* **URL**: [https://yut.superjeffc.com](https://yut.superjeffc.com)
 * **Description**: A modern digital adaptation of the traditional Korean board game Yut Nori, rendered for web browsers.
 
 ### Tools
@@ -77,8 +77,8 @@ The platform functions as both a software portfolio and an application portal ro
 ├── _config.yml               # Jekyll configuration and collection definitions
 ├── _data/                    # Structured YAML data (games catalog)
 ├── _headers                  # Security and caching headers configuration
-├── _includes/                # Reusable HTML snippets (navigation, schema)
-├── _layouts/                 # Jekyll page templates (default, blog, app)
+├── _includes/                # Reusable HTML snippets (schema, theme)
+├── _layouts/                 # Jekyll page templates (default, blog, post)
 ├── _posts/                   # Technical and general blog posts
 ├── assets/                   # Static assets (images, compiled CSS, icons)
 ├── blog/                     # Blog landing section
@@ -86,8 +86,7 @@ The platform functions as both a software portfolio and an application portal ro
 ├── games/                    # Dedicated Games & Multiplayer landing page
 ├── index.html                # Main landing page featuring project showcase
 ├── package.json              # Node.js dependencies (Tailwind CSS v4)
-├── src/                      # Source CSS files (Tailwind directives)
-└── yut/                      # Yut game landing page
+└── src/                      # Source CSS files (Tailwind directives)
 ```
 
 ---

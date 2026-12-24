@@ -28,16 +28,6 @@ layout: null
   <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>0.80</priority>
 </url>
-<url>
-  <loc>https://superjeffc.com/linear-algebra-helper/</loc>
-  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://superjeffc.com/yut/</loc>
-  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  <priority>0.80</priority>
-</url>
 {% assign sorted_posts = site.posts | sort: 'date' %}{% for post in sorted_posts %}<url>
   <loc>https://superjeffc.com{{ post.url | remove: '.html' }}</loc>
   <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>

@@ -1,3 +1,5 @@
 /recipes https://recipes.superjeffc.com/ 301
 /recipes/ https://recipes.superjeffc.com/ 301
 /recipes/* https://recipes.superjeffc.com/:splat 301
+/yut https://yut.superjeffc.com/ 301
+/yut/ https://yut.superjeffc.com/ 301
