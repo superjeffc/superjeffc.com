@@ -7,7 +7,20 @@ markdown: kramdown
 permalink: /blog/:year/:month/:day/:title.html
 theme: minima
 favicon_path: favicon.ico
-repository: superjeffc/superjeffc.github.io
+repository: superjeffc/superjeffc.com
 include:
   - _headers
   - _redirects
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - node_modules
+  - package.json
+  - package-lock.json
+  - src
+  - wrangler.jsonc
+  - .ruby-version
+  - .assetsignore
+  - .agents
+  - .wrangler

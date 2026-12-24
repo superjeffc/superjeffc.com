@@ -8,3 +8,4 @@ jekyll_server.log
 
 # Dependencies
 node_modules/
+.wrangler/

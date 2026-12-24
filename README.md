@@ -68,7 +68,7 @@ The platform functions as both a software portfolio and an application portal ro
 * **Core Engine**: Jekyll (Ruby-based static site generator using Liquid templating)
 * **Frontend Framework & Styling**: Tailwind CSS v4 with custom responsive design layouts
 * **SEO & Metadata**: JSON-LD Structured Schema markup for search engine discovery, custom Open Graph metadata, WebP image asset pipeline
-* **Deployment & Hosting**: GitHub Pages with custom domain routing (`superjeffc.com`) and HTTP security header rules (`_headers`)
+* **Deployment & Hosting**: Cloudflare Workers with Static Assets (`superjeffc-site`) and Workers Builds auto-deploy, with HTTP security headers (`_headers`) and redirects (`_redirects`)
 
 ---
 
@@ -88,7 +88,8 @@ The platform functions as both a software portfolio and an application portal ro
 ├── games/                    # Dedicated Games & Multiplayer landing page
 ├── index.html                # Main landing page featuring project showcase
 ├── package.json              # Node.js dependencies (Tailwind CSS v4)
-└── src/                      # Source CSS files (Tailwind directives)
+├── src/                      # Source CSS files (Tailwind directives)
+└── wrangler.jsonc            # Cloudflare Workers Static Assets configuration
 ```
 
 ---
