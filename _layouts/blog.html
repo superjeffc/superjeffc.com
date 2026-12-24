@@ -8,7 +8,7 @@
 
 		{% assign canonical_path = page.url | replace: '/index.html', '/' | remove: '.html' %}
 		{% assign canonical_url = 'https://superjeffc.com' | append: canonical_path %}
-		{% assign desc = page.description | default: page.excerpt | default: "Personal blog of Jeff Chan, focusing on intentional use of seasonings rather than a reliance on them." | strip_html | normalize_whitespace | truncate: 160 %}
+		{% assign desc = page.description | default: page.excerpt | default: "Taste First is Jeff Chan's food blog about tasting the ingredient before reaching for the sauce—exploring intentional seasoning and simple home cooking." | strip_html | normalize_whitespace | truncate: 160 %}
 		{% assign social_image = page.image | default: 'https://superjeffc.com/assets/images/jeff_chan_photo.webp' %}
 
 		<meta name="description" content="{{ desc | escape }}">
@@ -38,7 +38,7 @@
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
 		<link rel="canonical" href="{{ canonical_url }}">
-		<link rel="alternate" type="application/atom+xml" title="Unsalted &amp; Unsweetened RSS Feed" href="https://superjeffc.com/feed.xml">
+		<link rel="alternate" type="application/atom+xml" title="Taste First RSS Feed" href="https://superjeffc.com/feed.xml">
 
 		<script type="application/ld+json">
 		{
@@ -62,7 +62,7 @@
 		      "@type": "Blog",
 		      "@id": "https://superjeffc.com/blog/#blog",
 		      "url": "https://superjeffc.com/blog/",
-		      "name": "Unsalted & Unsweetened",
+		      "name": "Taste First",
 		      "description": {{ desc | jsonify }},
 		      "publisher": { "@id": "https://superjeffc.com/#person" },
 		      "author": { "@id": "https://superjeffc.com/#person" },
@@ -88,7 +88,7 @@
 		{{ content }}
 
 		<footer class="blog-footer">
-			<p>&copy; {{ "now" | date: "%Y" }} unsalted &amp; unsweetened</p>
+			<p>&copy; {{ "now" | date: "%Y" }} taste first</p>
 			<p>
 				a project by <a href="/">superjeffc.com</a> |
 				<a href="/blog/">blog</a> |

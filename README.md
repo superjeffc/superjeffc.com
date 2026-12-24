@@ -18,7 +18,7 @@ The platform functions as both a software portfolio and an application portal ro
 
 #### 2. Recipe Collection & Blog
 * **URL**: [https://recipes.superjeffc.com](https://recipes.superjeffc.com) & `/blog/`
-* **Description**: A standalone recipes PWA & Instant Pot guide at `recipes.superjeffc.com`, paired with the Unsalted & Unsweetened cooking blog.
+* **Description**: A standalone recipes PWA & Instant Pot guide at `recipes.superjeffc.com`, paired with the Taste First cooking blog.
 
 ### Games & Multiplayer (`/games/`)
 

@@ -19,7 +19,7 @@ Look at your teriyaki sauce bottle, or look at one the next time you are at the 
 brands contain over 50% added sugar by weight! This means that two tablespoons of these store-bought sauces contain roughly **16 grams** of sugar! To put
 that into perspective, a standard sugar cube is 4 grams. Would you still eat a salmon fillet if there were 4 cubes of sugar sitting on top of it?
 
-<img src="https://assets.superjeffc.com/food/four-cubes-of-sugar.png" alt="Four Cubes Of Sugar" width="300" />
+<img src="https://assets.superjeffc.com/food/four-cubes-of-sugar.png" alt="Four cubes of sugar representing the added sugar in two tablespoons of teriyaki sauce" loading="lazy" />
 
 ### The Experiment
 
@@ -29,7 +29,7 @@ Steaming is the quietest way to cook. It doesn't distract your taste buds with t
 
 Pro-tip: Do a 10-minute salt. By seasoning the fillet at least 10 minutes prior to steaming, the salt has time to dissolve into a brine and penetrate the center of the fish. You aren't just salting the fish; you are seasoning the water inside it.
 
-<img src="https://assets.superjeffc.com/food/raw-salmon-with-salt.jpg" alt="Raw Salmon With Salt" width="300" />
+<img src="https://assets.superjeffc.com/food/raw-salmon-with-salt.jpg" alt="Raw salmon fillet lightly seasoned with salt before steaming" loading="lazy" />
 
 ### The Verdict
 

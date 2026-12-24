@@ -4,7 +4,7 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-		<title>{{ page.title }} | Unsalted &amp; Unsweetened</title>
+		<title>{{ page.title }} | Taste First</title>
 
 		{% assign canonical_path = page.url | replace: '/index.html', '/' | remove: '.html' %}
 		{% assign canonical_url = 'https://superjeffc.com' | append: canonical_path %}
@@ -40,7 +40,7 @@
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
 		<link rel="canonical" href="{{ canonical_url }}">
-		<link rel="alternate" type="application/atom+xml" title="Unsalted &amp; Unsweetened RSS Feed" href="https://superjeffc.com/feed.xml">
+		<link rel="alternate" type="application/atom+xml" title="Taste First RSS Feed" href="https://superjeffc.com/feed.xml">
 
 		<script type="application/ld+json">
 		{
@@ -75,7 +75,7 @@
 	<body class="blog-body">
 		<a href="#main-content" class="blog-skip-link">Skip to main content</a>
 		<nav class="blog-nav" aria-label="Blog navigation">
-			<a href="{{ '/blog/' | relative_url }}" class="back-link">← back to feed</a>
+			<a href="{{ '/blog/' | relative_url }}" class="back-link">← taste first</a>
 			<div class="blog-nav-actions">
 				<a href="https://recipes.superjeffc.com" class="back-link nav-link-secondary">recipes</a>
 				<a href="/blog/#about" class="back-link nav-link-secondary">about</a>
@@ -100,6 +100,23 @@
 					{{ content }}
 				</div>
 
+				{% if page.previous or page.next %}
+				<nav class="post-pager" aria-label="More from Taste First">
+					{% if page.previous %}
+					<a href="{{ page.previous.url | remove: '.html' | relative_url }}" class="post-pager-link">
+						<span class="post-pager-label">← Previous</span>
+						<span class="post-pager-title">{{ page.previous.title }}</span>
+					</a>
+					{% endif %}
+					{% if page.next %}
+					<a href="{{ page.next.url | remove: '.html' | relative_url }}" class="post-pager-link post-pager-link--next">
+						<span class="post-pager-label">Next →</span>
+						<span class="post-pager-title">{{ page.next.title }}</span>
+					</a>
+					{% endif %}
+				</nav>
+				{% endif %}
+
 				{% unless page.hide_cta %}
 				<section class="post-footer-cta">
 					<p>
@@ -113,7 +130,7 @@
 		</main>
 
 		<footer class="blog-footer">
-			<p>&copy; {{ "now" | date: "%Y" }} unsalted &amp; unsweetened</p>
+			<p>&copy; {{ "now" | date: "%Y" }} taste first</p>
 			<p>
 				a project by <a href="/">superjeffc.com</a> |
 				<a href="/blog/">blog</a> |

@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Unsalted & Unsweetened | Intentional Cooking Blog by Jeff Chan"
-description: "Unsalted & Unsweetened is Jeff Chan's food blog exploring intentional ingredients, resetting your palate from salt and sugar, and rediscovering flavor."
+title: "Taste First | Intentional Seasoning Blog by Jeff Chan"
+description: "Taste First is Jeff Chan's food blog about tasting the ingredient before reaching for the sauce—exploring intentional seasoning and simple cooking."
 ---
 
 <nav class="blog-nav" aria-label="Blog navigation">
@@ -13,50 +13,56 @@ description: "Unsalted & Unsweetened is Jeff Chan's food blog exploring intentio
 </nav>
 
 <header class="blog-header">
-  <a href="{{ '/blog/' | relative_url }}" class="logo">unsalted &amp; unsweetened</a>
-  <span class="tagline">a deep dive into intentional ingredients</span>
+  <h1 class="logo"><a href="{{ '/blog/' | relative_url }}">taste first</a></h1>
+  <span class="tagline">tasting the food before the sauce</span>
 </header>
 
 <main id="main-content" class="container">
   <section class="mission" id="about">
-    <h2>The Intention</h2>
+    <h2>why taste first?</h2>
     <p>
-      Salt and sugar are the stealth addictions of modern society. Our ability to taste
-      the ingredients themselves has been dulled by these two additives.
-      Often, what we crave is not the food, but the seasoning. This is
-      my story of resetting my palate and rediscovering true flavor—focusing on
-      the intentional use of seasonings to complement an ingredient,
-      rather than an unintentional reliance on them.
+      From building a hot pot dipping sauce before trying the broth to drowning a salad bowl
+      in dressing or glazing salmon in sugar, we often season on autopilot. Salt and sugar are
+      the stealth addictions of modern food—so much so that what we crave is often the sauce,
+      not the ingredient. This is my log of pausing to taste first, resetting my palate, and
+      using seasoning intentionally to complement a dish rather than hide it.
     </p>
   </section>
 
-  {% for post in site.posts %}
-    {% assign words = post.content | strip_html | number_of_words %}
-    {% assign read_time = words | divided_by: 200 %}
-    {% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
-    <a href="{{ post.url | remove: '.html' | relative_url }}" class="article-card">
-      <div class="icon-box" aria-hidden="true">
-        {% if post.category == "mindset" %}
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/></svg>
-        {% elsif post.category == "experiment" %}
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-        {% elsif post.category == "longevity" %}
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1.85 9.5a7 7 0 0 1-9.85 8.5Z"/><path d="M2 22c1.25-1.25 2.5-2.5 5-2.5"/><path d="M11 20s2-4 2-5"/></svg>
-        {% else %}
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M21 5c0 1.66-4 3-9 3s-9-1.34-9-3 4-3 9-3 9 1.34 9 3Z"/></svg>
-        {% endif %}
-      </div>
-      <div class="article-info">
-        <div class="article-meta">
-          <span>{{ post.category }}</span>
-          <span aria-hidden="true">&bull;</span>
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-          <span aria-hidden="true">&bull;</span>
-          <span>{{ read_time }} min read</span>
+  <section class="article-list" aria-label="Blog posts">
+    {% for post in site.posts %}
+      {% assign words = post.content | strip_html | number_of_words %}
+      {% assign read_time = words | divided_by: 200 %}
+      {% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
+      <a href="{{ post.url | remove: '.html' | relative_url }}" class="article-card">
+        {% if post.image %}
+        <div class="article-thumb">
+          <img src="{{ post.image }}" alt="{{ post.title | escape }}" loading="lazy">
         </div>
-        <h3>{{ post.title }}</h3>
-        <p>{{ post.excerpt | strip_html | truncatewords: 25 }}</p>
-      </div>
-    </a>
-  {% endfor %}
+        {% else %}
+        <div class="icon-box" aria-hidden="true">
+          {% if post.category == "mindset" %}
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/></svg>
+          {% elsif post.category == "experiment" %}
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          {% else %}
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1.85 9.5a7 7 0 0 1-9.85 8.5Z"/><path d="M2 22c1.25-1.25 2.5-2.5 5-2.5"/><path d="M11 20s2-4 2-5"/></svg>
+          {% endif %}
+        </div>
+        {% endif %}
+        <div class="article-info">
+          <div class="article-meta">
+            <span class="article-category">{{ post.category }}</span>
+            <span aria-hidden="true">&bull;</span>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+            <span aria-hidden="true">&bull;</span>
+            <span>{{ read_time }} min read</span>
+          </div>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt | strip_html | strip }}</p>
+          <span class="article-read-more">read post <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+    {% endfor %}
+  </section>
 </main>
