@@ -15,7 +15,7 @@ So far, my experiments have all been in my own kitchen. It's easy to control the
 
 Recently, I went to NAYA and built a custom bowl: romaine lettuce, quinoa, tomato, cucumber, chicken shawarma, and hummus with pita bread.
 
-At the end of the line, she asked if I wanted any dressing, and I said no.
+At the end of the line, the server asked if I wanted any dressing, and I said no.
 
 Both the chicken shawarma and the quinoa were already seasoned well with spices, salt, and oil. With all of that already in the bowl—plus the hummus, tomatoes, and cucumbers—I wanted to see if it could stand on its own without adding extra dressing on top.
 
