@@ -258,8 +258,6 @@ html.dark body.has-bg::before {
 
     .theme-toggle--blog .theme-toggle-btn {
         color: var(--text-muted);
-        width: 34px;
-        height: 30px;
     }
 
     .theme-toggle--blog .theme-toggle-btn:hover {
@@ -270,20 +268,20 @@ html.dark body.has-bg::before {
         outline-color: var(--accent-color);
     }
 
-    nav.blog-nav {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 40px 20px;
+    .post-subnav {
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        justify-content: space-between;
         gap: 16px;
+        margin-top: 8px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-color);
     }
 
-    .blog-nav-actions {
+    .post-subnav-links {
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 18px;
     }
 
     .back-link {
@@ -308,9 +306,11 @@ html.dark body.has-bg::before {
     }
 
     header.blog-header {
+        width: 100%;
         max-width: 1000px;
-        margin: 20px auto 44px;
+        margin: 24px auto 44px;
         padding: 0 20px;
+        box-sizing: border-box;
         text-align: center;
     }
 
@@ -341,10 +341,12 @@ html.dark body.has-bg::before {
     }
 
     .container {
+        width: 100%;
         background-color: var(--bg-color);
         max-width: 1000px;
         margin: 0 auto;
         padding: 0 20px;
+        box-sizing: border-box;
     }
 
     .mission {
@@ -551,14 +553,16 @@ html.dark body.has-bg::before {
 
     /* Post Layout Specific Styles */
     .post-container {
+        width: 100%;
         max-width: 800px;
         margin: 0 auto;
         padding: 0 20px;
+        box-sizing: border-box;
     }
 
     .post-header {
         text-align: center;
-        margin: 60px auto 80px;
+        margin: 40px auto 64px;
     }
 
     .post-title {
@@ -752,14 +756,8 @@ html.dark body.has-bg::before {
     }
 
     @media (max-width: 800px) {
-        nav.blog-nav {
-            flex-wrap: wrap;
-            row-gap: 12px;
-            padding: 24px 16px;
-        }
-
-        .blog-nav-actions {
-            gap: 12px;
+        .post-subnav {
+            margin-top: 4px;
         }
 
         header.blog-header,

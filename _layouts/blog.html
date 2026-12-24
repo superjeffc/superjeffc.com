@@ -83,8 +83,9 @@
 		</script>
 	</head>
 
-	<body class="blog-body">
+	<body class="blog-body min-h-screen flex flex-col">
 		<a href="#main-content" class="blog-skip-link">Skip to main content</a>
+		{% include site-header.html variant="blog" %}
 		{{ content }}
 
 		<footer class="blog-footer">
@@ -92,6 +93,7 @@
 			<p>
 				a project by <a href="/">superjeffc.com</a> |
 				<a href="/blog/">blog</a> |
+				<a href="https://recipes.superjeffc.com">recipes</a> |
 				<a href="/blog/disclaimer">disclaimer</a> |
 				<a href="/contact">contact</a> |
 				<a href="/privacy">privacy policy</a> |

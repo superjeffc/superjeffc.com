@@ -72,19 +72,19 @@
 		</script>
 	</head>
 
-	<body class="blog-body">
+	<body class="blog-body min-h-screen flex flex-col">
 		<a href="#main-content" class="blog-skip-link">Skip to main content</a>
-		<nav class="blog-nav" aria-label="Blog navigation">
-			<a href="{{ '/blog/' | relative_url }}" class="back-link">← taste first</a>
-			<div class="blog-nav-actions">
-				<a href="https://recipes.superjeffc.com" class="back-link nav-link-secondary">recipes</a>
-				<a href="/blog/#about" class="back-link nav-link-secondary">about</a>
-				{% include theme-toggle.html variant="blog" %}
-			</div>
-		</nav>
+		{% include site-header.html variant="blog" %}
 
-		<main id="main-content">
+		<main id="main-content" class="flex-grow">
 			<article class="post-container">
+				<div class="post-subnav">
+					<a href="{{ '/blog/' | relative_url }}" class="back-link">&larr; taste first</a>
+					<div class="post-subnav-links">
+						<a href="https://recipes.superjeffc.com" class="back-link nav-link-secondary">recipes</a>
+						<a href="/blog/#about" class="back-link nav-link-secondary">about</a>
+					</div>
+				</div>
 				<header class="post-header">
 					{% assign words = content | strip_html | number_of_words %}
 					{% assign read_time = words | divided_by: 200 %}
@@ -134,6 +134,7 @@
 			<p>
 				a project by <a href="/">superjeffc.com</a> |
 				<a href="/blog/">blog</a> |
+				<a href="https://recipes.superjeffc.com">recipes</a> |
 				<a href="/blog/disclaimer">disclaimer</a> |
 				<a href="/contact">contact</a> |
 				<a href="/privacy">privacy policy</a> |

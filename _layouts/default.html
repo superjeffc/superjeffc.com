@@ -77,23 +77,7 @@
 			Skip to main content
 		</a>
 
-		{% assign is_home = false %}{% if canonical_path == '/' %}{% assign is_home = true %}{% endif %}
-		{% assign is_games = false %}{% if canonical_path == '/games/' or canonical_path == '/games' %}{% assign is_games = true %}{% endif %}
-		{% assign is_contact = false %}{% if canonical_path == '/contact' or canonical_path == '/contact/' %}{% assign is_contact = true %}{% endif %}
-
-		<header class="mx-auto w-[90%] md:w-[70%] max-w-5xl pt-5 md:pt-8 pb-4 md:pb-6">
-			<div class="flex flex-wrap items-center justify-between gap-2">
-				<nav aria-label="Primary" class="flex items-center gap-0.5 sm:gap-1 -ml-2 sm:-ml-3">
-					<a href="/" {% if is_home %}aria-current="page"{% endif %} class="px-2 sm:px-3.5 py-2 rounded-xl text-sm sm:text-base font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400 {% if is_home %}text-slate-900 dark:text-slate-100 bg-white/85 dark:bg-slate-800/85 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/80{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/50{% endif %}">Home</a>
-					<a href="/games/" {% if is_games %}aria-current="page"{% endif %} class="px-2 sm:px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400 {% if is_games %}text-slate-900 dark:text-slate-100 bg-white/85 dark:bg-slate-800/85 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/80{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/50{% endif %}">Games</a>
-					<a href="/blog/" class="px-2 sm:px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400">Blog</a>
-					<a href="/contact" {% if is_contact %}aria-current="page"{% endif %} class="px-2 sm:px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400 {% if is_contact %}text-slate-900 dark:text-slate-100 bg-white/85 dark:bg-slate-800/85 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/80{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/50{% endif %}">Contact</a>
-				</nav>
-				<div class="ml-auto">
-					{% include theme-toggle.html variant="default" %}
-				</div>
-			</div>
-		</header>
+		{% include site-header.html variant="default" %}
 
 		<main id="main-content" class="mx-auto w-[90%] md:w-[70%] max-w-5xl pt-2 md:pt-4 relative flex-grow flex flex-col">
 			{{ content }}
