@@ -435,6 +435,34 @@ html.dark body.has-bg::before {
         }
     }
 
+    .article-thumb--placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: var(--accent-color);
+        background:
+            radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent-color) 11%, transparent), transparent 72%),
+            var(--surface-subtle);
+
+        svg {
+            transition: transform 0.3s ease;
+        }
+    }
+
+    .article-card:hover .article-thumb--placeholder svg {
+        transform: scale(1.06);
+    }
+
+    .article-thumb-caption {
+        font-family: var(--font-serif);
+        font-size: 0.85rem;
+        font-style: italic;
+        letter-spacing: 0.4px;
+        color: var(--text-muted);
+    }
+
     .icon-box {
         background: var(--surface-subtle);
         border: 1px solid var(--border-color);
