@@ -73,20 +73,24 @@
 	</head>
 
 	<body class="blog-body">
-		<main class="blog-body">
-			<nav class="blog-nav">
-				<a href="{{ '/blog/' | relative_url }}" class="back-link">← back to feed</a>
-				<div class="blog-nav-actions">
-					<a href="https://recipes.superjeffc.com" class="back-link nav-link-secondary">recipes</a>
-					<a href="/welcome/" class="back-link nav-link-secondary">about</a>
-					{% include theme-toggle.html variant="blog" %}
-				</div>
-			</nav>
+		<a href="#main-content" class="blog-skip-link">Skip to main content</a>
+		<nav class="blog-nav" aria-label="Blog navigation">
+			<a href="{{ '/blog/' | relative_url }}" class="back-link">← back to feed</a>
+			<div class="blog-nav-actions">
+				<a href="https://recipes.superjeffc.com" class="back-link nav-link-secondary">recipes</a>
+				<a href="/blog/#about" class="back-link nav-link-secondary">about</a>
+				{% include theme-toggle.html variant="blog" %}
+			</div>
+		</nav>
 
+		<main id="main-content">
 			<article class="post-container">
 				<header class="post-header">
+					{% assign words = content | strip_html | number_of_words %}
+					{% assign read_time = words | divided_by: 200 %}
+					{% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
 					<span class="post-meta">
-						{{ page.date | date: "%B %d, %Y" }} • {{ page.category }}
+						{{ page.date | date: "%B %-d, %Y" }} &bull; {{ page.category }} &bull; {{ read_time }} min read
 					</span>
 					<h1 class="post-title">{{ page.title }}</h1>
 					<div style="width: 40px; height: 1px; background: var(--accent-color); margin: 30px auto;"></div>
@@ -96,26 +100,28 @@
 					{{ content }}
 				</div>
 
+				{% unless page.hide_cta %}
 				<section class="post-footer-cta">
 					<p>
-						<strong>Enjoyed this reset?</strong>
-						If you tried this recipe or have questions about the "stealth addictions" in your pantry, I'd love to hear from you.
+						<strong>{{ page.cta_title | default: "Enjoyed this post?" }}</strong>
+						{{ page.cta_body | default: "Have thoughts, tips, or questions to share? I'd love to hear from you." }}
 						<a href="/contact" style="color: var(--accent-color);">Get in touch</a>.
 					</p>
 				</section>
+				{% endunless %}
 			</article>
-
-			<footer class="blog-footer">
-				<p>&copy; {{ "now" | date: "%Y" }} unsalted & unsweetened</p>
-				<p>
-					a project by <a href="/" style="color: var(--accent-color); text-decoration: none;">superjeffc.com</a> |
-					<a href="/blog/" style="color: var(--accent-color); text-decoration: none;">blog</a> |
-					<a href="/blog/disclaimer" style="color: var(--accent-color); text-decoration: none;">disclaimer</a> |
-					<a href="/contact" style="color: var(--accent-color); text-decoration: none;">contact</a> |
-					<a href="/privacy" style="color: var(--accent-color); text-decoration: none;">privacy policy</a> |
-					<a href="/terms" style="color: var(--accent-color); text-decoration: none;">terms of service</a>
-				</p>
-			</footer>
 		</main>
+
+		<footer class="blog-footer">
+			<p>&copy; {{ "now" | date: "%Y" }} unsalted &amp; unsweetened</p>
+			<p>
+				a project by <a href="/">superjeffc.com</a> |
+				<a href="/blog/">blog</a> |
+				<a href="/blog/disclaimer">disclaimer</a> |
+				<a href="/contact">contact</a> |
+				<a href="/privacy">privacy policy</a> |
+				<a href="/terms">terms of service</a>
+			</p>
+		</footer>
 	</body>
 </html>

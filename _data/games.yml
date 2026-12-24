@@ -2,7 +2,7 @@
   name: Cat Crew
   url: https://catcrew.superjeffc.com
   domain: catcrew.superjeffc.com
-  image: /assets/images/games/cat_crew_feature.png
+  image: /assets/images/games/cat_crew_feature.webp
   alt: "Cat Crew feature graphic — stacked colorful cats on sunlit rooftops, 1 to 16 player couch co-op platformer"
   description: "A 1-to-16-player couch co-op puzzle platformer where friends stack cats, battle bosses, and play from their phones."
   cta: Play Cat Crew
@@ -59,7 +59,7 @@
   name: Gale Isle
   url: https://gale.superjeffc.com
   domain: gale.superjeffc.com
-  image: /assets/images/games/gale_isle_feature.png
+  image: /assets/images/games/gale_isle_feature.webp
   alt: "Gale Isle feature graphic — floating emerald voxel sky-island with waterfall, blossom tree, and golden Star Fragment"
   description: "A multiplayer 3D open-world floating island sandbox with climbing, gliding, building, and elemental powers."
   cta: Explore Gale Isle
@@ -72,7 +72,7 @@
   name: Big Bowl
   url: https://bigbowl.superjeffc.com
   domain: bigbowl.superjeffc.com
-  image: /assets/images/games/big_bowl_feature.png
+  image: /assets/images/games/big_bowl_feature.webp
   alt: "Big Bowl feature graphic — classic Fishbowl word party game with Taboo, Charades, and Password rounds"
   description: "An interactive word party game for groups with 4-digit QR lobbies and Taboo, Charades, and Password rounds."
   schema_description: "An interactive, browser-based Fishbowl word party game for groups with Taboo, Charades, and Password rounds."
@@ -102,7 +102,7 @@
   name: Yut
   url: https://yut.superjeffc.com
   domain: yut.superjeffc.com
-  image: /assets/images/games/yut_feature.png
+  image: /assets/images/games/yut_feature.webp
   alt: "Yut feature graphic — Yut Nori Korean board game logo with seal and penguin game pieces"
   description: "A digital version of the traditional Korean board game Yut Nori — play solo against AI, locally, or online."
   schema_description: "A digital version of the traditional Korean board game Yut Nori."

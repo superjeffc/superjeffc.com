@@ -16,15 +16,6 @@
   }
 }
 
-@theme {
-  @keyframes blob {
-    0% { transform: translate(0px, 0px) scale(1); }
-    33% { transform: translate(30px, -50px) scale(1.1); }
-    66% { transform: translate(-20px, 20px) scale(0.9); }
-    100% { transform: translate(0px, 0px) scale(1); }
-  }
-}
-
 /* Native browser UI color scheme & overscroll canvas */
 :root {
   color-scheme: light;
@@ -55,12 +46,21 @@
   }
 }
 
-/* Custom utility classes */
-.animate-blob {
-  animation: blob 7s infinite;
+/* Prevent staggered transition flashes during manual theme toggle */
+:root.theme-switching *,
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+  transition: none !important;
 }
-.animation-delay-2000 {
-  animation-delay: 2s;
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Base custom styles for main layout */
@@ -108,8 +108,8 @@ html.dark body.has-bg::before {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 28px;
+    width: 34px;
+    height: 32px;
     border: 0;
     border-radius: 9999px;
     background: transparent;
@@ -118,9 +118,16 @@ html.dark body.has-bg::before {
     transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
+@media (min-width: 640px) {
+    .theme-toggle-btn {
+        width: 36px;
+        height: 32px;
+    }
+}
+
 .theme-toggle-btn svg {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
     display: block;
 }
 
@@ -210,15 +217,9 @@ html.dark body.has-bg::before {
     --text-color: #2c2c2c;
     --text-body: #333333;
     --text-secondary: #444444;
-    --text-muted: #767676;
+    --text-muted: #686868;
     --accent-color: #5d6d54; /* Sage Green */
     --border-color: #e0e0e0;
-    --subscribe-bg: #5d6d54;
-    --subscribe-text: #ffffff;
-    --input-bg: #ffffff;
-    --input-text: #333333;
-    --btn-bg: #2c2c2c;
-    --btn-text: #ffffff;
     --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
     --toggle-active-bg: #5d6d54;
     --toggle-active-text: #ffffff;
@@ -231,6 +232,25 @@ html.dark body.has-bg::before {
     line-height: 1.7;
     margin: 0;
 
+    .blog-skip-link {
+        position: absolute;
+        left: 16px;
+        top: -100px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 8px;
+        background: var(--accent-color);
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        &:focus {
+            top: 16px;
+            outline: 2px solid var(--text-color);
+            outline-offset: 2px;
+        }
+    }
+
     .theme-toggle--blog {
         background: var(--surface-color);
         border: 1px solid var(--border-color);
@@ -238,8 +258,8 @@ html.dark body.has-bg::before {
 
     .theme-toggle--blog .theme-toggle-btn {
         color: var(--text-muted);
-        width: 28px;
-        height: 26px;
+        width: 34px;
+        height: 30px;
     }
 
     .theme-toggle--blog .theme-toggle-btn:hover {
@@ -267,6 +287,8 @@ html.dark body.has-bg::before {
     }
 
     .back-link {
+        display: inline-block;
+        padding: 6px 2px;
         text-decoration: none;
         color: var(--accent-color);
         font-size: 0.85rem;
@@ -364,13 +386,18 @@ html.dark body.has-bg::before {
         justify-content: center;
         border-radius: 4px;
         color: var(--accent-color);
+        flex-shrink: 0;
     }
 
-    .article-info span {
+    .article-meta {
         font-size: 0.8rem;
         text-transform: uppercase;
-        letter-spacing: 1.5px;
+        letter-spacing: 1.2px;
         color: var(--text-muted);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
     }
 
     .article-info h3 {
@@ -390,56 +417,6 @@ html.dark body.has-bg::before {
         color: var(--text-secondary);
     }
 
-    .subscribe-break {
-        background: var(--subscribe-bg);
-        color: var(--subscribe-text);
-        padding: 80px 40px;
-        margin: 100px 0;
-        text-align: center;
-
-        h2 {
-            font-family: var(--font-serif);
-            font-weight: 400;
-            font-size: 2.5rem;
-            margin-top: 0;
-            text-transform: lowercase;
-        }
-    }
-
-    .subscribe-form {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 15px;
-        margin-top: 35px;
-        flex-wrap: wrap;
-
-        input {
-            padding: 15px 20px;
-            border: 1px solid var(--border-color);
-            width: 100%;
-            max-width: 350px;
-            font-size: 1rem;
-            box-sizing: border-box;
-            background: var(--input-bg);
-            color: var(--input-text);
-        }
-
-        button {
-            background: var(--btn-bg);
-            color: var(--btn-text);
-            border: none;
-            padding: 15px 30px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: opacity 0.2s ease;
-            font-size: 1rem;
-            &:hover {
-                opacity: 0.9;
-            }
-        }
-    }
-
     footer.blog-footer {
         text-align: center;
         padding: 100px 20px;
@@ -447,6 +424,16 @@ html.dark body.has-bg::before {
         margin-top: 120px;
         font-size: 0.9rem;
         color: var(--text-muted);
+
+        a {
+            display: inline-block;
+            padding: 4px 2px;
+            color: var(--accent-color);
+            text-decoration: none;
+            &:hover {
+                text-decoration: underline;
+            }
+        }
     }
 
     /* Post Layout Specific Styles */
@@ -602,38 +589,45 @@ html.dark body.has-bg::before {
         nav.blog-nav {
             flex-wrap: wrap;
             row-gap: 12px;
+            padding: 24px 16px;
         }
 
         .blog-nav-actions {
             gap: 12px;
         }
 
-        nav.blog-nav,
         header.blog-header,
         .container,
-        .mission,
-        .subscribe-break {
-            width: 100% !important;
-            max-width: 100% !important;
-            padding-left: 10px !important;
-            padding-right: 10px !important;
-            margin-left: 0 !important;
-            margin-right: 0 !important;
+        .post-container {
+            width: 100%;
+            max-width: 100%;
+            padding-left: 16px;
+            padding-right: 16px;
             box-sizing: border-box;
         }
 
+        .mission {
+            padding: 28px 20px;
+            margin: 24px 0 56px;
+        }
+
+        .article-card {
+            gap: 18px;
+            margin-bottom: 48px;
+        }
+
         .tagline {
-            letter-spacing: 2px !important;
+            letter-spacing: 2px;
             word-wrap: break-word;
         }
 
         .logo {
-            font-size: 2.2rem !important;
+            font-size: 2.2rem;
             word-wrap: break-word;
         }
 
         .mission p, .article-info p {
-            max-width: 100% !important;
+            max-width: 100%;
         }
 
         .post-title {
@@ -645,11 +639,6 @@ html.dark body.has-bg::before {
             & > p:first-of-type {
                 font-size: 1.3rem;
             }
-        }
-
-        .post-container {
-            padding-left: 10px;
-            padding-right: 10px;
         }
     }
 }
@@ -673,12 +662,6 @@ html.dark body.has-bg::before {
     --text-muted: #989a90;
     --accent-color: #96ae88;
     --border-color: #2f342d;
-    --subscribe-bg: #273223;
-    --subscribe-text: #f3f2ec;
-    --input-bg: #161815;
-    --input-text: #eceae2;
-    --btn-bg: #96ae88;
-    --btn-text: #161815;
     --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
     --toggle-active-bg: #364132;
     --toggle-active-text: #eceae2;
@@ -696,40 +679,8 @@ html.dark body.has-bg::before {
         --text-muted: #989a90;
         --accent-color: #96ae88;
         --border-color: #2f342d;
-        --subscribe-bg: #273223;
-        --subscribe-text: #f3f2ec;
-        --input-bg: #161815;
-        --input-text: #eceae2;
-        --btn-bg: #96ae88;
-        --btn-text: #161815;
         --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
         --toggle-active-bg: #364132;
         --toggle-active-text: #eceae2;
     }
-}
-
-#status-message {
-    margin-top: 15px;
-    padding: 10px;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    display: none;
-}
-
-.visible-success { display: block !important; background: #d1fae5; color: #065f46; }
-.visible-error { display: block !important; background: #fee2e2; color: #991b1b; }
-
-:root[data-theme="dark"] .visible-success { background: #064e3b; color: #a7f3d0; }
-:root[data-theme="dark"] .visible-error { background: #7f1d1d; color: #fecaca; }
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .visible-success { background: #064e3b; color: #a7f3d0; }
-    :root:not([data-theme="light"]) .visible-error { background: #7f1d1d; color: #fecaca; }
-}
-
-.cf-turnstile {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin-bottom: 10px;
 }

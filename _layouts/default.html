@@ -44,7 +44,7 @@
 		<meta name="twitter:image" content="{{ social_image }}">
 
 		<!-- Theme Detection (before stylesheet to prevent FOUC) -->
-		<meta name="theme-color" content="#2563eb" data-light="#2563eb" data-dark="#0b1120" />
+		<meta name="theme-color" content="#f8fafc" data-light="#f8fafc" data-dark="#0b1120" />
 		{% include theme-init.html %}
 
 		<!-- Unified Tailwind Stylesheet -->
@@ -60,11 +60,6 @@
 		<!-- Site-wide Theme Controls -->
 		<script src="/assets/js/theme.js?v={{ site.time | date: '%s' }}" defer></script>
 
-		<!-- Dynamic Turnstile & Scripts -->
-		{% if page.turnstile %}
-		<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-		{% endif %}
-
 		{% if page.js %}
 			{% for script in page.js %}
 			<script src="{{ script }}" defer></script>
@@ -78,22 +73,43 @@
 	</head>
 
 	<body class="has-bg bg-transparent min-h-screen flex flex-col font-sans antialiased text-slate-800 dark:text-slate-200">
-		<main class="mx-auto w-[90%] md:w-[70%] max-w-5xl pt-6 md:pt-12 relative flex-grow flex flex-col">
-			<div class="flex justify-end mb-4">
-				{% include theme-toggle.html variant="default" %}
+		<a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-slate-900 focus:text-white dark:focus:bg-slate-100 dark:focus:text-slate-900 focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+			Skip to main content
+		</a>
+
+		{% assign is_home = false %}{% if canonical_path == '/' %}{% assign is_home = true %}{% endif %}
+		{% assign is_games = false %}{% if canonical_path == '/games/' or canonical_path == '/games' %}{% assign is_games = true %}{% endif %}
+		{% assign is_contact = false %}{% if canonical_path == '/contact' or canonical_path == '/contact/' %}{% assign is_contact = true %}{% endif %}
+
+		<header class="mx-auto w-[90%] md:w-[70%] max-w-5xl pt-5 md:pt-8 pb-4 md:pb-6">
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<nav aria-label="Primary" class="flex items-center gap-0.5 sm:gap-1 -ml-2 sm:-ml-3">
+					<a href="/" {% if is_home %}aria-current="page"{% endif %} class="px-2 sm:px-3.5 py-2 rounded-xl text-sm sm:text-base font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400 {% if is_home %}text-slate-900 dark:text-slate-100 bg-white/85 dark:bg-slate-800/85 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/80{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/50{% endif %}">Home</a>
+					<a href="/games/" {% if is_games %}aria-current="page"{% endif %} class="px-2 sm:px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400 {% if is_games %}text-slate-900 dark:text-slate-100 bg-white/85 dark:bg-slate-800/85 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/80{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/50{% endif %}">Games</a>
+					<a href="/blog/" class="px-2 sm:px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400">Blog</a>
+					<a href="/contact" {% if is_contact %}aria-current="page"{% endif %} class="px-2 sm:px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400 {% if is_contact %}text-slate-900 dark:text-slate-100 bg-white/85 dark:bg-slate-800/85 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/80{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/50{% endif %}">Contact</a>
+				</nav>
+				<div class="ml-auto">
+					{% include theme-toggle.html variant="default" %}
+				</div>
 			</div>
+		</header>
+
+		<main id="main-content" class="mx-auto w-[90%] md:w-[70%] max-w-5xl pt-2 md:pt-4 relative flex-grow flex flex-col">
 			{{ content }}
-			<footer class="mt-12 py-8 border-t border-slate-900 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-				<ul class="flex flex-wrap gap-6 font-bold">
-					<li><a href="/" class="text-xl text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Home</a></li>
-					<li><a href="/games/" class="text-xl text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Games</a></li>
-					<li><a href="/contact" class="text-xl text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Contact</a></li>
-				</ul>
-				<ul class="flex flex-wrap gap-5 text-sm font-medium text-slate-600 dark:text-slate-400">
-					<li><a href="/privacy" class="hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Privacy Policy</a></li>
-					<li><a href="/terms" class="hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Terms of Service</a></li>
-				</ul>
-			</footer>
 		</main>
+
+		<footer class="mx-auto w-[90%] md:w-[70%] max-w-5xl mt-12 py-8 border-t border-slate-300/90 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+			<ul class="flex flex-wrap items-center gap-x-6 gap-y-1 font-bold">
+				<li><a href="/" class="inline-block py-1.5 text-lg sm:text-xl text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Home</a></li>
+				<li><a href="/games/" class="inline-block py-1.5 text-lg sm:text-xl text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Games</a></li>
+				<li><a href="/blog/" class="inline-block py-1.5 text-lg sm:text-xl text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Blog</a></li>
+				<li><a href="/contact" class="inline-block py-1.5 text-lg sm:text-xl text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Contact</a></li>
+			</ul>
+			<ul class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium text-slate-600 dark:text-slate-400">
+				<li><a href="/privacy" class="inline-block py-2 hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Privacy Policy</a></li>
+				<li><a href="/terms" class="inline-block py-2 hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Terms of Service</a></li>
+			</ul>
+		</footer>
 	</body>
 </html>

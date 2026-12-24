@@ -6,6 +6,8 @@ category: review
 description: "Hands-on review of the Elite Gourmet Electric Egg Cooker: why gentle steaming beats boiling for tender, easy-to-peel hard- and medium-cooked eggs."
 image: https://assets.superjeffc.com/food/egg-steaming-device-with-lid.jpg
 excerpt: "I used to think that boiling was the only way to cook a hard-boiled egg. However, I recently learned that there is a much more gentle method: steaming!"
+cta_title: "Have a favorite kitchen tool?"
+cta_body: "If you have questions about this egg cooker or another simple kitchen gadget worth trying, I'd love to hear from you."
 ---
 
 I used to think that boiling was the only way to cook a hard-boiled egg. However, I recently learned that there is a much more gentle method: steaming! Similar to my steamed salmon recipe, steaming is gentle on the egg. When you boil an egg in water, it has the potential to bounce around in the violent, boiling water and crack, leading to a mess where the egg white seeps out of the shell. It's still edible, of course, but not nearly as pleasant to eat.

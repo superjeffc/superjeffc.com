@@ -26,6 +26,10 @@
 						nextIndex = (currentIndex + 1) % ORDER.length;
 					} else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
 						nextIndex = (currentIndex - 1 + ORDER.length) % ORDER.length;
+					} else if (event.key === 'Home') {
+						nextIndex = 0;
+					} else if (event.key === 'End') {
+						nextIndex = ORDER.length - 1;
 					}
 
 					if (nextIndex !== null) {

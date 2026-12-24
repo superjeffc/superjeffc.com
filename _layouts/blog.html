@@ -84,19 +84,18 @@
 	</head>
 
 	<body class="blog-body">
-		<main class="container">
-    		{{ content }}
-		</main>
+		<a href="#main-content" class="blog-skip-link">Skip to main content</a>
+		{{ content }}
 
 		<footer class="blog-footer">
-			<p>&copy; {{ "now" | date: "%Y" }} unsalted & unsweetened</p>
+			<p>&copy; {{ "now" | date: "%Y" }} unsalted &amp; unsweetened</p>
 			<p>
-				a project by <a href="/" style="color: var(--accent-color); text-decoration: none;">superjeffc.com</a> |
-				<a href="/blog/" style="color: var(--accent-color); text-decoration: none;">blog</a> |
-				<a href="/blog/disclaimer" style="color: var(--accent-color); text-decoration: none;">disclaimer</a> |
-				<a href="/contact" style="color: var(--accent-color); text-decoration: none;">contact</a> |
-				<a href="/privacy" style="color: var(--accent-color); text-decoration: none;">privacy policy</a> |
-				<a href="/terms" style="color: var(--accent-color); text-decoration: none;">terms of service</a>
+				a project by <a href="/">superjeffc.com</a> |
+				<a href="/blog/">blog</a> |
+				<a href="/blog/disclaimer">disclaimer</a> |
+				<a href="/contact">contact</a> |
+				<a href="/privacy">privacy policy</a> |
+				<a href="/terms">terms of service</a>
 			</p>
 		</footer>
 	</body>
