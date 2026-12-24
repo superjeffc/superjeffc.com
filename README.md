@@ -24,6 +24,7 @@ The platform functions as both a software portfolio and an application portal ro
 
 #### 3. Cat Crew
 * **URL**: [https://catcrew.superjeffc.com](https://catcrew.superjeffc.com)
+* **Google Play**: [https://play.google.com/store/apps/details?id=com.superjeffc.catcrew](https://play.google.com/store/apps/details?id=com.superjeffc.catcrew)
 * **Description**: A 1-to-16-player couch co-op puzzle platformer powered by Cloudflare Durable Objects where friends stack cats, battle bosses, and play together on a shared screen using smartphone touch controllers.
 
 #### 4. Toy Box
@@ -52,7 +53,8 @@ The platform functions as both a software portfolio and an application portal ro
 
 #### 10. Yut (Yut Nori)
 * **URL**: [https://yut.superjeffc.com](https://yut.superjeffc.com)
-* **Description**: A modern digital adaptation of the traditional Korean board game Yut Nori, rendered for web browsers.
+* **Google Play**: [https://play.google.com/store/apps/details?id=com.superjeffc.yut](https://play.google.com/store/apps/details?id=com.superjeffc.yut)
+* **Description**: A modern digital adaptation of the traditional Korean board game Yut Nori, available on the web and Google Play.
 
 ### Tools
 * **FinLab** ([https://finance.superjeffc.com](https://finance.superjeffc.com)) *(Built by me)*: A 100% client-side, local-first personal finance and retirement modeling workbench featuring progressive tax math, Monte Carlo simulations, scenario comparisons, and auditable year-by-year ledgers.

@@ -2,6 +2,7 @@
   name: Cat Crew
   url: https://catcrew.superjeffc.com
   domain: catcrew.superjeffc.com
+  play_store_url: https://play.google.com/store/apps/details?id=com.superjeffc.catcrew
   image: /assets/images/games/cat_crew_feature.webp
   alt: "Cat Crew feature graphic — stacked colorful cats on sunlit rooftops, 1 to 16 player couch co-op platformer"
   description: "A 1-to-16-player couch co-op puzzle platformer where friends stack cats, battle bosses, and play from their phones."
@@ -11,6 +12,7 @@
   tags:
     - multiplayer
     - solo
+    - android
 
 - id: toy-box
   name: Toy Box
@@ -102,6 +104,7 @@
   name: Yut
   url: https://yut.superjeffc.com
   domain: yut.superjeffc.com
+  play_store_url: https://play.google.com/store/apps/details?id=com.superjeffc.yut
   image: /assets/images/games/yut_feature.webp
   alt: "Yut feature graphic — Yut Nori Korean board game logo with seal and penguin game pieces"
   description: "A digital version of the traditional Korean board game Yut Nori — play solo against AI, locally, or online."
@@ -113,3 +116,4 @@
     - multiplayer
     - board-word
     - solo
+    - android

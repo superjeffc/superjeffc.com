@@ -13,6 +13,7 @@
         "https://github.com/superjeffc",
         "https://linkedin.com/in/superjeffc",
         "https://www.youtube.com/@thesuperjeffc",
+        "https://play.google.com/store/apps/dev?id=8777256293455566886",
         "https://photography.superjeffc.com"
       ],
       "knowsAbout": [
@@ -80,7 +81,13 @@
             "priceCurrency": "USD",
             "availability": "https://schema.org/OnlineOnly"
           },
+          {% if game.play_store_url %}
+          "installUrl": {{ game.play_store_url | jsonify }},
+          "sameAs": {{ game.play_store_url | jsonify }},
+          "operatingSystem": "Web, Android"
+          {% else %}
           "operatingSystem": "Web"
+          {% endif %}
         },
         {% endfor %}
         {
@@ -142,7 +149,13 @@
                 "priceCurrency": "USD",
                 "availability": "https://schema.org/OnlineOnly"
               },
+              {% if game.play_store_url %}
+              "installUrl": {{ game.play_store_url | jsonify }},
+              "sameAs": {{ game.play_store_url | jsonify }},
+              "operatingSystem": "Web, Android"
+              {% else %}
               "operatingSystem": "Web"
+              {% endif %}
             }
           }{% unless forloop.last %},{% endunless %}
           {% endfor %}
