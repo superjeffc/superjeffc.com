@@ -1,31 +1,21 @@
 {% assign header_path = page.url | replace: '/index.html', '/' | remove: '.html' %}
 {% assign is_home = false %}{% if header_path == '/' %}{% assign is_home = true %}{% endif %}
 {% assign is_games = false %}{% if header_path == '/games/' or header_path == '/games' %}{% assign is_games = true %}{% endif %}
-{% assign is_blog_index = false %}{% if header_path == '/blog/' or header_path == '/blog' %}{% assign is_blog_index = true %}{% endif %}
-{% assign is_blog = false %}{% if is_blog_index or header_path contains '/blog/' %}{% assign is_blog = true %}{% endif %}
 {% assign is_contact = false %}{% if header_path == '/contact' or header_path == '/contact/' %}{% assign is_contact = true %}{% endif %}
-{% assign header_variant = include.variant | default: 'default' %}
 
-{% if header_variant == 'blog' %}
-	{% assign active_classes = 'font-bold text-[#2c2c2c] dark:text-[#eceae2] bg-white dark:bg-[#232721] shadow-sm ring-1 ring-[#e0e0e0] dark:ring-[#353b32]' %}
-	{% assign inactive_classes = 'font-semibold text-[#555555] dark:text-[#b5b7ad] hover:text-[#2c2c2c] dark:hover:text-[#eceae2] hover:bg-white/70 dark:hover:bg-[#1f221d]/80' %}
-	{% assign focus_classes = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5d6d54] dark:focus-visible:ring-[#96ae88]' %}
-{% else %}
-	{% assign active_classes = 'font-bold text-slate-900 dark:text-slate-100 bg-white/85 dark:bg-slate-800/85 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/80' %}
-	{% assign inactive_classes = 'font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/50' %}
-	{% assign focus_classes = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400' %}
-{% endif %}
+{% assign active_classes = 'font-bold text-slate-900 dark:text-slate-100 bg-white/85 dark:bg-slate-800/85 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/80' %}
+{% assign inactive_classes = 'font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/50' %}
+{% assign focus_classes = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400' %}
 
 <header class="mx-auto w-[90%] md:w-[70%] max-w-5xl pt-5 md:pt-8 pb-4 md:pb-6 font-sans antialiased leading-normal">
 	<div class="flex flex-wrap items-center justify-between gap-2">
 		<nav aria-label="Primary" class="flex items-center gap-0.5 sm:gap-1 -ml-2 sm:-ml-3">
 			<a href="/" {% if is_home %}aria-current="page"{% endif %} class="px-2 sm:px-3.5 py-2 rounded-xl text-sm sm:text-base transition-colors {{ focus_classes }} {% if is_home %}{{ active_classes }}{% else %}{{ inactive_classes }}{% endif %}">Home</a>
 			<a href="/games/" {% if is_games %}aria-current="page"{% endif %} class="px-2 sm:px-3.5 py-2 rounded-xl text-sm sm:text-base transition-colors {{ focus_classes }} {% if is_games %}{{ active_classes }}{% else %}{{ inactive_classes }}{% endif %}">Games</a>
-			<a href="/blog/" {% if is_blog_index %}aria-current="page"{% endif %} class="px-2 sm:px-3.5 py-2 rounded-xl text-sm sm:text-base transition-colors {{ focus_classes }} {% if is_blog %}{{ active_classes }}{% else %}{{ inactive_classes }}{% endif %}">Blog</a>
 			<a href="/contact" {% if is_contact %}aria-current="page"{% endif %} class="px-2 sm:px-3.5 py-2 rounded-xl text-sm sm:text-base transition-colors {{ focus_classes }} {% if is_contact %}{{ active_classes }}{% else %}{{ inactive_classes }}{% endif %}">Contact</a>
 		</nav>
 		<div class="ml-auto">
-			{% include theme-toggle.html variant=header_variant %}
+			{% include theme-toggle.html variant="default" %}
 		</div>
 	</div>
 </header>

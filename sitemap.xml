@@ -19,24 +19,9 @@ layout: null
   <priority>0.90</priority>
 </url>
 <url>
-  <loc>https://superjeffc.com/blog/</loc>
-  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  <priority>0.85</priority>
-</url>
-<url>
   <loc>https://superjeffc.com/contact</loc>
   <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   <priority>0.80</priority>
-</url>
-{% assign sorted_posts = site.posts | sort: 'date' %}{% for post in sorted_posts %}<url>
-  <loc>https://superjeffc.com{{ post.url | remove: '.html' }}</loc>
-  <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
-  <priority>0.70</priority>
-</url>
-{% endfor %}<url>
-  <loc>https://superjeffc.com/blog/disclaimer</loc>
-  <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  <priority>0.50</priority>
 </url>
 <url>
   <loc>https://superjeffc.com/privacy</loc>

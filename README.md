@@ -16,9 +16,9 @@ The platform functions as both a software portfolio and an application portal ro
 * **URL**: [https://photography.superjeffc.com](https://photography.superjeffc.com)
 * **Description**: NYC portrait and lifestyle photography showcase featuring iconic location guides and an interactive session booking platform.
 
-#### 2. Recipe Collection & Blog
-* **URL**: [https://recipes.superjeffc.com](https://recipes.superjeffc.com) & `/blog/`
-* **Description**: A standalone recipes PWA & Instant Pot guide at `recipes.superjeffc.com`, paired with the Taste First cooking blog.
+#### 2. Recipe Collection
+* **URL**: [https://recipes.superjeffc.com](https://recipes.superjeffc.com)
+* **Description**: A standalone recipes PWA & Instant Pot guide at `recipes.superjeffc.com`.
 
 ### Games & Multiplayer (`/games/`)
 
@@ -80,10 +80,8 @@ The platform functions as both a software portfolio and an application portal ro
 ├── _data/                    # Structured YAML data (games catalog)
 ├── _headers                  # Security and caching headers configuration
 ├── _includes/                # Reusable HTML snippets (schema, theme)
-├── _layouts/                 # Jekyll page templates (default, blog, post)
-├── _posts/                   # Technical and general blog posts
+├── _layouts/                 # Jekyll page templates (default)
 ├── assets/                   # Static assets (images, compiled CSS, icons)
-├── blog/                     # Blog landing section
 ├── contact.html              # Contact information page
 ├── games/                    # Dedicated Games & Multiplayer landing page
 ├── index.html                # Main landing page featuring project showcase
