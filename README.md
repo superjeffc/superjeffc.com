@@ -33,6 +33,7 @@ The platform functions as both a software portfolio and an application portal ro
 
 #### 5. Too Much Coco
 * **URL**: [https://toomuchcoco.superjeffc.com](https://toomuchcoco.superjeffc.com)
+* **Google Play**: [https://play.google.com/store/apps/details?id=com.superjeffc.toomuchcoco](https://play.google.com/store/apps/details?id=com.superjeffc.toomuchcoco)
 * **Description**: A mobile-first push-your-luck fruit salad bag-building board game powered by Cloudflare Durable Objects featuring live bust-probability odds, Daily Specials, solo bot practice, and 4-digit real-time multiplayer lobbies.
 
 #### 6. Hot Pot

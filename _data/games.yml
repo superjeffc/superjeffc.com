@@ -33,6 +33,7 @@
   name: Too Much Coco
   url: https://toomuchcoco.superjeffc.com
   domain: toomuchcoco.superjeffc.com
+  play_store_url: https://play.google.com/store/apps/details?id=com.superjeffc.toomuchcoco
   image: /assets/images/games/too_much_coco_feature.jpg
   alt: "Too Much Coco feature graphic — wooden salad bowl overflowing with fresh fruit beside a wooden slotted spoon, two sugar cubes, and coconut chunks spilling from a drawstring pouch"
   description: "A push-your-luck fruit salad bag-building board game where you toss fruit, watch live bust odds, and dodge coconut overload — solo or online with 4-digit rooms."
@@ -43,6 +44,7 @@
     - multiplayer
     - board-word
     - solo
+    - android
 
 - id: hot-pot
   name: Hot Pot
