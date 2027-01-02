@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Jeff Chan | Lead Software Engineer & Photographer",
+  "name": "Jeff Chan | Software Engineer & Photographer",
   "short_name": "Jeff Chan",
-  "description": "Portfolio and personal website of Jeff Chan — Lead Software Engineer and NYC Photographer building interactive web apps, games, photography, and home-cooked recipes.",
+  "description": "Portfolio and personal website of Jeff Chan — Software Engineer and NYC Photographer building interactive web apps, games, photography, and home-cooked recipes.",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",

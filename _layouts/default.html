@@ -8,7 +8,7 @@
 
 		{% assign canonical_path = page.url | replace: '/index.html', '/' | remove: '.html' %}
 		{% assign canonical_url = 'https://superjeffc.com' | append: canonical_path %}
-		{% assign meta_desc = page.description | default: 'Personal website of Jeff Chan, a Lead Software Engineer and Photographer, featuring interactive web applications, authentic cooking recipes, and piano arrangements.' %}
+		{% assign meta_desc = page.description | default: 'Personal website of Jeff Chan, a Software Engineer and Photographer, featuring interactive web applications, authentic cooking recipes, and piano arrangements.' %}
 		{% assign social_image = page.image | default: 'https://superjeffc.com/assets/images/og-preview.jpg' %}
 
 		<meta name="description" content="{{ meta_desc | escape }}">
@@ -34,7 +34,7 @@
 		<meta property="og:image:type" content="image/jpeg">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
-		<meta property="og:image:alt" content="Jeff Chan — Lead Software Engineer and NYC Photographer">
+		<meta property="og:image:alt" content="Jeff Chan — Software Engineer and NYC Photographer">
 		{% endunless %}
 
 		<!-- Twitter Card -->
